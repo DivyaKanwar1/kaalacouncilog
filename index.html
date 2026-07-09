@@ -1,0 +1,2330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Kaala Council</title>
+    <link rel="icon" type="image/jpeg" href="/logo.jpg" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: #1a1a1a;
+            color: #ffffff;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #landingPage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #1a1a1a;
+            padding: 20px;
+            text-align: center;
+        }
+        #landingPage .logo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 3px solid #ffd700;
+            box-shadow: 0 0 60px rgba(255, 215, 0, 0.2);
+        }
+        .landing-title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #ffd700;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+        .landing-sub {
+            font-size: 28px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+        .landing-image {
+            margin: 30px 0;
+            max-width: 300px;
+            border-radius: 16px;
+            border: 2px solid #ffd700;
+        }
+        .laalu-btn {
+            padding: 16px 60px;
+            font-size: 24px;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            background-color: #ffd700;
+            color: #1a1a1a;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+            margin-top: 10px;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.2);
+        }
+        .laalu-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 60px rgba(255, 215, 0, 0.4);
+        }
+        #loginWindow {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+        #loginWindow.active {
+            display: flex;
+        }
+        .login-box {
+            background-color: #1a1a1a;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #ffd700;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 0 80px rgba(255, 215, 0, 0.1);
+        }
+        .login-box h2 {
+            color: #ffd700;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        .login-box .sub {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 24px;
+        }
+        .login-box input[type="text"],
+        .login-box input[type="password"] {
+            width: 100%;
+            padding: 14px 16px;
+            margin: 8px 0;
+            background-color: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            color: #ffffff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            transition: border 0.3s;
+        }
+        .login-box input:focus {
+            outline: none;
+            border-color: #ffd700;
+        }
+        .login-box .profile-upload {
+            margin: 12px 0;
+            text-align: left;
+        }
+        .login-box .profile-upload label {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #2a2a2a;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background 0.3s;
+            border: 1px dashed #555;
+        }
+        .login-box .profile-upload label:hover {
+            background-color: #333;
+        }
+        .login-box .profile-upload input[type="file"] {
+            display: none;
+        }
+        .login-box .profile-preview {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 10px auto;
+            border: 2px solid #ffd700;
+            display: none;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 16px;
+            font-size: 18px;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            background-color: #ffd700;
+            color: #1a1a1a;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .login-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+        .login-error {
+            color: #ff4444;
+            font-size: 13px;
+            margin-top: 12px;
+            display: none;
+        }
+        #introVideoOverlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        #introVideoOverlay.active {
+            display: flex;
+        }
+        #introVideoOverlay video {
+            max-width: 100%;
+            max-height: 100%;
+        }
+        #chatApp {
+            display: none;
+            flex-direction: column;
+            height: 100vh;
+            background-color: #1a1a1a;
+        }
+        #chatApp.active {
+            display: flex;
+        }
+        .chat-header {
+            padding: 12px 20px;
+            background-color: #0a0a0a;
+            border-bottom: 1px solid #2a2a2a;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+            min-height: 60px;
+        }
+        .chat-header .left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .chat-header .left .brand {
+            color: #ffd700;
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        .chat-header .left .status-text {
+            font-size: 11px;
+            color: #666;
+        }
+        .chat-header .right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .chat-header .right .header-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid #2a2a2a;
+            background: transparent;
+            cursor: pointer;
+            padding: 4px;
+            transition: all 0.3s;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .chat-header .right .header-btn:hover {
+            border-color: #ffd700;
+            background: #2a2a2a;
+        }
+        .chat-header .right .header-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .chat-header .right .header-btn .badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 16px;
+            height: 16px;
+            background: #ff4444;
+            border-radius: 50%;
+            font-size: 9px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+        }
+        .chat-header .right .header-btn .badge.show {
+            display: flex;
+        }
+        .messages-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            background-color: #1a1a1a;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .messages-area .message-wrapper {
+            display: flex;
+            flex-direction: column;
+            max-width: 75%;
+            animation: fadeIn 0.2s ease;
+        }
+        .messages-area .message-wrapper.self {
+            align-self: flex-end;
+        }
+        .messages-area .message-wrapper.other {
+            align-self: flex-start;
+        }
+        .messages-area .message-bubble {
+            padding: 10px 14px;
+            border-radius: 12px;
+            background-color: #2a2a2a;
+            word-wrap: break-word;
+            position: relative;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .messages-area .message-wrapper.self .message-bubble {
+            background-color: #ffd700;
+            color: #1a1a1a;
+            border-bottom-right-radius: 4px;
+        }
+        .messages-area .message-wrapper.other .message-bubble {
+            background-color: #2a2a2a;
+            border-bottom-left-radius: 4px;
+        }
+        .messages-area .message-sender {
+            font-size: 11px;
+            font-weight: 700;
+            color: #ffd700;
+            margin-bottom: 2px;
+        }
+        .messages-area .message-time {
+            font-size: 9px;
+            color: #666;
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            justify-content: flex-end;
+        }
+        .messages-area .message-wrapper.self .message-time {
+            color: #555;
+        }
+        .messages-area .message-time .double-tick {
+            font-size: 10px;
+            color: #555;
+            transition: color 0.3s;
+        }
+        .messages-area .message-time .double-tick.seen {
+            color: #4fc3f7;
+        }
+        .messages-area .message-media {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 8px;
+            margin-top: 6px;
+            cursor: pointer;
+        }
+        .messages-area .message-media.voice {
+            max-height: 60px;
+            width: 200px;
+        }
+        .messages-area .system-message {
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+            padding: 8px;
+            font-style: italic;
+        }
+        .messages-area .typing-indicator {
+            font-size: 12px;
+            color: #888;
+            padding: 4px 12px;
+            font-style: italic;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 0.4;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+        .chat-input-area {
+            padding: 10px 16px;
+            background-color: #0a0a0a;
+            border-top: 1px solid #2a2a2a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .chat-input-area input[type="text"] {
+            flex: 1;
+            padding: 12px 16px;
+            background-color: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 10px;
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            transition: border 0.3s;
+        }
+        .chat-input-area input[type="text"]:focus {
+            outline: none;
+            border-color: #ffd700;
+        }
+        .chat-input-area .input-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid #2a2a2a;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .chat-input-area .input-btn:hover {
+            border-color: #ffd700;
+            background: #2a2a2a;
+        }
+        .chat-input-area .input-btn.send-btn {
+            background-color: #ffd700;
+            color: #1a1a1a;
+            border: none;
+            font-weight: 700;
+        }
+        .chat-input-area .input-btn.send-btn:hover {
+            transform: scale(1.05);
+        }
+        #storiesOverlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.92);
+            z-index: 1500;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        #storiesOverlay.active {
+            display: flex;
+        }
+        .stories-container {
+            width: 100%;
+            max-width: 420px;
+            max-height: 90vh;
+            background: #0a0a0a;
+            border-radius: 20px;
+            padding: 20px;
+            overflow-y: auto;
+            border: 1px solid #2a2a2a;
+        }
+        .stories-container .story-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            color: #ffd700;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        .stories-container .story-header .close-stories {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .stories-container .story-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #1a1a1a;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .stories-container .story-item:hover {
+            background: #1a1a1a;
+        }
+        .stories-container .story-item img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ffd700;
+        }
+        .stories-container .story-item .story-info {
+            flex: 1;
+        }
+        .stories-container .story-item .story-info .name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .stories-container .story-item .story-info .time {
+            font-size: 11px;
+            color: #666;
+        }
+        .stories-container .add-story-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            background-color: #2a2a2a;
+            border: 2px dashed #ffd700;
+            border-radius: 10px;
+            color: #ffd700;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .stories-container .add-story-btn:hover {
+            background: #333;
+        }
+        #storyViewer {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 1600;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        #storyViewer.active {
+            display: flex;
+        }
+        #storyViewer .story-content {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 12px;
+        }
+        #storyViewer .story-viewer-header {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+            z-index: 10;
+        }
+        #storyViewer .story-viewer-header .close-viewer {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        #storyViewer .story-views {
+            position: absolute;
+            bottom: 40px;
+            left: 20px;
+            right: 20px;
+            color: #aaa;
+            font-size: 13px;
+            text-align: center;
+        }
+        #storyViewer .story-reactions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        #storyViewer .story-reactions .reaction-btn {
+            font-size: 28px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        #storyViewer .story-reactions .reaction-btn:hover {
+            transform: scale(1.3);
+        }
+        #featuresOverlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 1400;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(6px);
+        }
+        #featuresOverlay.active {
+            display: flex;
+        }
+        .features-panel {
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 480px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 1px solid #2a2a2a;
+        }
+        .features-panel h2 {
+            color: #ffd700;
+            font-size: 22px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .features-panel .feature-item {
+            padding: 12px 16px;
+            background: #0a0a0a;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid transparent;
+        }
+        .features-panel .feature-item:hover {
+            border-color: #ffd700;
+            background: #1a1a1a;
+        }
+        .features-panel .feature-item .feature-label {
+            font-size: 14px;
+        }
+        .features-panel .close-features {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            background: #2a2a2a;
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .features-panel .close-features:hover {
+            background: #333;
+        }
+        .toggle-switch {
+            width: 40px;
+            height: 22px;
+            background: #333;
+            border-radius: 12px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s;
+            flex-shrink: 0;
+        }
+        .toggle-switch.active {
+            background: #ffd700;
+        }
+        .toggle-switch .toggle-knob {
+            width: 18px;
+            height: 18px;
+            background: #fff;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s;
+        }
+        .toggle-switch.active .toggle-knob {
+            transform: translateX(18px);
+        }
+        #streamOverlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 1700;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        #streamOverlay.active {
+            display: flex;
+        }
+        #streamOverlay .stream-container {
+            width: 100%;
+            max-width: 900px;
+            position: relative;
+            background: #0a0a0a;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        #streamOverlay .stream-container video {
+            width: 100%;
+            max-height: 70vh;
+            background: #000;
+        }
+        #streamOverlay .stream-container .stream-controls {
+            padding: 12px 16px;
+            background: #1a1a1a;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        #streamOverlay .stream-container .stream-controls button {
+            padding: 8px 16px;
+            background: #2a2a2a;
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        #streamOverlay .stream-container .stream-controls button:hover {
+            background: #333;
+        }
+        #streamOverlay .stream-container .stream-controls .host-label {
+            color: #ffd700;
+            font-size: 12px;
+            margin-left: auto;
+        }
+        #streamOverlay .stream-container .stream-chat-toggle {
+            position: absolute;
+            bottom: 70px;
+            right: 16px;
+            background: #ffd700;
+            color: #1a1a1a;
+            border: none;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            z-index: 10;
+        }
+        #streamOverlay .stream-container .stream-chat-overlay {
+            display: none;
+            position: absolute;
+            bottom: 80px;
+            right: 16px;
+            width: 280px;
+            max-height: 300px;
+            background: rgba(0, 0, 0, 0.85);
+            border-radius: 12px;
+            padding: 12px;
+            backdrop-filter: blur(8px);
+            border: 1px solid #2a2a2a;
+            flex-direction: column;
+        }
+        #streamOverlay .stream-container .stream-chat-overlay.active {
+            display: flex;
+        }
+        #streamOverlay .stream-container .stream-chat-overlay .stream-chat-messages {
+            flex: 1;
+            max-height: 200px;
+            overflow-y: auto;
+            font-size: 13px;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+        #streamOverlay .stream-container .stream-chat-overlay .stream-chat-messages .msg {
+            padding: 4px 0;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        #streamOverlay .stream-container .stream-chat-overlay .stream-chat-messages .msg .sender {
+            color: #ffd700;
+            font-weight: 600;
+        }
+        #streamOverlay .stream-container .stream-chat-overlay input {
+            padding: 8px 12px;
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            width: 100%;
+        }
+        #streamOverlay .stream-container .stream-chat-overlay input:focus {
+            outline: none;
+            border-color: #ffd700;
+        }
+        #streamOverlay .stream-container .close-stream {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: rgba(0, 0, 0, 0.6);
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 20;
+            padding: 4px 12px;
+            border-radius: 8px;
+        }
+        @media (max-width: 600px) {
+            .landing-title {
+                font-size: 32px;
+            }
+            .landing-sub {
+                font-size: 20px;
+            }
+            .laalu-btn {
+                padding: 14px 40px;
+                font-size: 20px;
+            }
+            .login-box {
+                padding: 24px;
+                margin: 16px;
+            }
+            .chat-header .left .brand {
+                font-size: 14px;
+            }
+            .messages-area {
+                padding: 12px;
+            }
+            .messages-area .message-wrapper {
+                max-width: 90%;
+            }
+            .features-panel {
+                padding: 20px;
+                width: 95%;
+            }
+            #streamOverlay .stream-container .stream-chat-overlay {
+                width: 220px;
+                right: 8px;
+                bottom: 70px;
+            }
+            .stories-container {
+                padding: 12px;
+                max-width: 100%;
+                border-radius: 0;
+                max-height: 100vh;
+            }
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ffd700;
+            border-radius: 4px;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .voice-recording-indicator {
+            color: #ff4444;
+            font-size: 12px;
+            animation: pulse 0.8s infinite;
+            padding: 4px 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LANDING PAGE -->
+    <div id="landingPage">
+        <img src="/logo.jpg" alt="Kaala Council" class="logo" />
+        <div class="landing-title">obdivously bhaiiiiiii</div>
+        <div class="landing-sub">mein to efift hu</div>
+        <img src="/nig.jpg" alt="nig" class="landing-image" />
+        <button class="laalu-btn" id="laaluBtn">Laalu</button>
+    </div>
+
+    <!-- LOGIN WINDOW -->
+    <div id="loginWindow">
+        <div class="login-box">
+            <h2>Kaala Council</h2>
+            <div class="sub">Enter the council</div>
+            <div class="profile-upload">
+                <label for="profilePhotoInput">Upload Profile Photo</label>
+                <input type="file" id="profilePhotoInput" accept="image/*" />
+                <img id="profilePreview" class="profile-preview" alt="Profile preview" />
+            </div>
+            <input type="text" id="loginUsername" placeholder="Username" autocomplete="off" />
+            <input type="password" id="loginPassword" placeholder="Password" />
+            <button class="login-btn" id="loginBtn">Enter The Council</button>
+            <div class="login-error" id="loginError">Invalid credentials. Council denies.</div>
+        </div>
+    </div>
+
+    <!-- INTRO VIDEO -->
+    <div id="introVideoOverlay">
+        <video id="introVideo" autoplay muted playsinline>
+            <source src="/intro.mp4" type="video/mp4" />
+        </video>
+    </div>
+
+    <!-- CHAT APP -->
+    <div id="chatApp">
+        <div class="chat-header">
+            <div class="left">
+                <span class="brand">☠️ Kaala Council</span>
+                <span class="status-text" id="statusText">Connecting...</span>
+            </div>
+            <div class="right">
+                <button class="header-btn" id="kaalaBtn" title="Stories">
+                    <img src="/kaala.jpg" alt="Stories" />
+                </button>
+                <button class="header-btn" id="featuresBtn" title="Features">
+                    <img src="/button.jpg" alt="Features" />
+                    <span class="badge" id="featureBadge">1</span>
+                </button>
+            </div>
+        </div>
+        <div class="messages-area" id="messagesArea">
+            <div class="system-message">Welcome to Kaala Council</div>
+        </div>
+        <div class="chat-input-area">
+            <button class="input-btn" id="voiceBtn" title="Voice Note (≤7s)">🎤</button>
+            <button class="input-btn" id="attachBtn" title="Photo (≤5MB)">📷</button>
+            <input type="text" id="messageInput" placeholder="Type a message..." autocomplete="off" />
+            <button class="input-btn send-btn" id="sendBtn">➤</button>
+            <input type="file" id="photoInput" accept="image/*" style="display:none;" />
+        </div>
+    </div>
+
+    <!-- STORIES OVERLAY -->
+    <div id="storiesOverlay">
+        <div class="stories-container">
+            <div class="story-header">
+                <span>Stories</span>
+                <button class="close-stories" id="closeStoriesBtn">✕</button>
+            </div>
+            <button class="add-story-btn" id="addStoryBtn">+ Add Story</button>
+            <input type="file" id="storyInput" accept="image/*,video/*" style="display:none;" />
+            <div id="storiesList"></div>
+        </div>
+    </div>
+
+    <!-- STORY VIEWER -->
+    <div id="storyViewer">
+        <div class="story-viewer-header">
+            <span id="storyViewerName">User</span>
+            <button class="close-viewer" id="closeViewerBtn">✕</button>
+        </div>
+        <img id="storyViewerMedia" class="story-content" alt="Story" style="display:none;" />
+        <video id="storyViewerVideo" class="story-content" controls style="display:none;"></video>
+        <div class="story-views">
+            <div id="storyViewerViews">Seen by: </div>
+            <div class="story-reactions" id="storyViewerReactions">
+                <button class="reaction-btn" data-reaction="🗿">🗿</button>
+                <button class="reaction-btn" data-reaction="🔥">🔥</button>
+                <button class="reaction-btn" data-reaction="🤌">🤌</button>
+                <button class="reaction-btn" data-reaction="❤️">❤️</button>
+                <button class="reaction-btn" data-reaction="💀">💀</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FEATURES OVERLAY -->
+    <div id="featuresOverlay">
+        <div class="features-panel">
+            <h2>Council Features</h2>
+            <div id="featuresList"></div>
+            <button class="close-features" id="closeFeaturesBtn">Close</button>
+        </div>
+    </div>
+
+    <!-- STREAM OVERLAY -->
+    <div id="streamOverlay">
+        <div class="stream-container">
+            <button class="close-stream" id="closeStreamBtn">✕</button>
+            <video id="streamVideo" controls autoplay></video>
+            <div class="stream-controls">
+                <button id="streamPlayBtn">▶ Play</button>
+                <button id="streamPauseBtn">⏸ Pause</button>
+                <span class="host-label" id="streamHostLabel">Host: </span>
+            </div>
+            <button class="stream-chat-toggle" id="streamChatToggle">💬</button>
+            <div class="stream-chat-overlay" id="streamChatOverlay">
+                <div class="stream-chat-messages" id="streamChatMessages"></div>
+                <input type="text" id="streamChatInput" placeholder="Type..." />
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js">
+    </script>
+    <script>
+        // ==========================================
+        // KAALA COUNCIL - COMPLETE FRONTEND
+        // ==========================================
+
+        let currentUser = null;
+        let socket = null;
+        let token = null;
+        let messages = [];
+        let allUsers = [];
+        let activeStreamId = null;
+        let isStreamHost = false;
+        let voiceRecorder = null;
+        let voiceChunks = [];
+        let isRecording = false;
+        let soundEnabled = true;
+
+        const landingPage = document.getElementById('landingPage');
+        const loginWindow = document.getElementById('loginWindow');
+        const chatApp = document.getElementById('chatApp');
+        const introOverlay = document.getElementById('introVideoOverlay');
+        const introVideo = document.getElementById('introVideo');
+        const messagesArea = document.getElementById('messagesArea');
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginError = document.getElementById('loginError');
+        const loginUsername = document.getElementById('loginUsername');
+        const loginPassword = document.getElementById('loginPassword');
+        const profilePhotoInput = document.getElementById('profilePhotoInput');
+        const profilePreview = document.getElementById('profilePreview');
+        const laaluBtn = document.getElementById('laaluBtn');
+        const featuresBtn = document.getElementById('featuresBtn');
+        const featuresOverlay = document.getElementById('featuresOverlay');
+        const featuresList = document.getElementById('featuresList');
+        const closeFeaturesBtn = document.getElementById('closeFeaturesBtn');
+        const kaalaBtn = document.getElementById('kaalaBtn');
+        const storiesOverlay = document.getElementById('storiesOverlay');
+        const storiesList = document.getElementById('storiesList');
+        const closeStoriesBtn = document.getElementById('closeStoriesBtn');
+        const addStoryBtn = document.getElementById('addStoryBtn');
+        const storyInput = document.getElementById('storyInput');
+        const storyViewer = document.getElementById('storyViewer');
+        const storyViewerMedia = document.getElementById('storyViewerMedia');
+        const storyViewerVideo = document.getElementById('storyViewerVideo');
+        const storyViewerName = document.getElementById('storyViewerName');
+        const storyViewerViews = document.getElementById('storyViewerViews');
+        const closeViewerBtn = document.getElementById('closeViewerBtn');
+        const statusText = document.getElementById('statusText');
+        const attachBtn = document.getElementById('attachBtn');
+        const photoInput = document.getElementById('photoInput');
+        const voiceBtn = document.getElementById('voiceBtn');
+        const streamOverlay = document.getElementById('streamOverlay');
+        const streamVideo = document.getElementById('streamVideo');
+        const closeStreamBtn = document.getElementById('closeStreamBtn');
+        const streamPlayBtn = document.getElementById('streamPlayBtn');
+        const streamPauseBtn = document.getElementById('streamPauseBtn');
+        const streamHostLabel = document.getElementById('streamHostLabel');
+        const streamChatToggle = document.getElementById('streamChatToggle');
+        const streamChatOverlay = document.getElementById('streamChatOverlay');
+        const streamChatMessages = document.getElementById('streamChatMessages');
+        const streamChatInput = document.getElementById('streamChatInput');
+        const featureBadge = document.getElementById('featureBadge');
+
+        function connectSocket() {
+            socket = io(window.location.origin, {
+                transports: ['websocket', 'polling'],
+                reconnection: true,
+                reconnectionAttempts: 10,
+                reconnectionDelay: 1000
+            });
+
+            socket.on('connect', () => {
+                console.log('🟢 Socket connected');
+                statusText.textContent = 'Online';
+                if (currentUser) {
+                    socket.emit('user_online', currentUser.id);
+                }
+            });
+
+            socket.on('disconnect', () => {
+                console.log('🔴 Socket disconnected');
+                statusText.textContent = 'Offline';
+            });
+
+            socket.on('new_message', (msg) => {
+                addMessageToUI(msg);
+            });
+
+            socket.on('message_read', (data) => {
+                updateMessageReads(data.messageId, data.readBy);
+            });
+
+            socket.on('user_typing', (data) => {
+                showTypingIndicator(data.username);
+            });
+
+            socket.on('status_update', (data) => {
+                updateUserStatus(data.userId, data.isOnline);
+            });
+
+            socket.on('new_story', (story) => {
+                loadStories();
+            });
+
+            socket.on('story_viewed', (data) => {
+                if (storyViewer.classList.contains('active')) {
+                    loadStoryView(data.storyId);
+                }
+            });
+
+            socket.on('stream_created', (stream) => {});
+
+            socket.on('stream_sync', (data) => {
+                if (data.streamId === activeStreamId) {
+                    if (data.action === 'play') streamVideo.play();
+                    else if (data.action === 'pause') streamVideo.pause();
+                    else if (data.action === 'seek') streamVideo.currentTime = data.timestamp || 0;
+                }
+            });
+
+            socket.on('stream_message', (data) => {
+                if (data.streamId === activeStreamId) {
+                    addStreamMessage(data.username, data.content);
+                }
+            });
+
+            socket.on('stream_ended', (data) => {
+                if (data.streamId === activeStreamId) {
+                    closeStream();
+                }
+            });
+
+            socket.on('user_blocked', (data) => {
+                if (currentUser && data.userId === currentUser.id) {
+                    alert('You have been blocked by the Council until midnight.');
+                    location.reload();
+                }
+            });
+
+            socket.on('user_unblocked', (data) => {
+                if (currentUser && data.userId === currentUser.id) {
+                    alert('You have been unblocked by the Council.');
+                    location.reload();
+                }
+            });
+
+            socket.on('block_vote_started', (data) => {
+                featureBadge.textContent = '1';
+                featureBadge.classList.add('show');
+            });
+        }
+
+        async function checkAutoLogin() {
+            token = localStorage.getItem('kaala_token');
+            if (!token) return false;
+
+            try {
+                const res = await fetch('/api/auto-login', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    currentUser = data.user;
+                    soundEnabled = data.user.soundEnabled !== false;
+                    enterChat();
+                    return true;
+                }
+            } catch (e) {
+                console.error('Auto-login failed:', e);
+            }
+            return false;
+        }
+
+        loginBtn.addEventListener('click', async () => {
+            const username = loginUsername.value.trim();
+            const password = loginPassword.value.trim();
+
+            if (!username || !password) {
+                loginError.textContent = 'Please enter username and password';
+                loginError.style.display = 'block';
+                return;
+            }
+
+            loginBtn.textContent = 'Logging in...';
+            loginBtn.disabled = true;
+            loginError.style.display = 'none';
+
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await res.json();
+                if (!res.ok) {
+                    loginError.textContent = data.error || 'Invalid credentials';
+                    loginError.style.display = 'block';
+                    loginBtn.textContent = 'Enter The Council';
+                    loginBtn.disabled = false;
+                    return;
+                }
+
+                let profilePhoto = null;
+                if (profilePhotoInput.files.length > 0) {
+                    const formData = new FormData();
+                    formData.append('profilePhoto', profilePhotoInput.files[0]);
+                    try {
+                        const uploadRes = await fetch('/api/update-profile-photo', {
+                            method: 'POST',
+                            headers: { 'Authorization': `Bearer ${data.token}` },
+                            body: formData
+                        });
+                        const uploadData = await uploadRes.json();
+                        if (uploadData.success) {
+                            profilePhoto = uploadData.photoUrl;
+                        }
+                    } catch (e) {
+                        console.error('Profile photo upload failed:', e);
+                    }
+                }
+
+                token = data.token;
+                localStorage.setItem('kaala_token', token);
+                currentUser = data.user;
+                if (profilePhoto) currentUser.profilePhoto = profilePhoto;
+                soundEnabled = data.user.soundEnabled !== false;
+
+                loginWindow.classList.remove('active');
+                introOverlay.classList.add('active');
+                introVideo.play();
+
+                introVideo.onended = () => {
+                    introOverlay.classList.remove('active');
+                    enterChat();
+                };
+
+                setTimeout(() => {
+                    if (introOverlay.classList.contains('active')) {
+                        introOverlay.classList.remove('active');
+                        enterChat();
+                    }
+                }, 8000);
+
+            } catch (err) {
+                loginError.textContent = 'Network error. Try again.';
+                loginError.style.display = 'block';
+                loginBtn.textContent = 'Enter The Council';
+                loginBtn.disabled = false;
+            }
+        });
+
+        loginPassword.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') loginBtn.click();
+        });
+        loginUsername.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') loginPassword.focus();
+        });
+
+        profilePhotoInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    profilePreview.src = ev.target.result;
+                    profilePreview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function enterChat() {
+            landingPage.style.display = 'none';
+            loginWindow.classList.remove('active');
+            chatApp.classList.add('active');
+
+            if (!socket) {
+                connectSocket();
+            }
+
+            loadMessages();
+            loadStories();
+            loadUsers();
+            loadFeatures();
+            loadStreams();
+
+            setInterval(() => {
+                if (socket && currentUser) {
+                    socket.emit('user_online', currentUser.id);
+                }
+            }, 30000);
+
+            statusText.textContent = 'Online';
+        }
+
+        async function loadMessages() {
+            try {
+                const res = await fetch('/api/messages', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    messages = data;
+                    renderMessages();
+                    markAllAsRead();
+                }
+            } catch (e) {
+                console.error('Load messages error:', e);
+            }
+        }
+
+        function renderMessages() {
+            messagesArea.innerHTML = '';
+            messages.forEach(msg => {
+                addMessageToUI(msg);
+            });
+            scrollToBottom();
+        }
+
+        function addMessageToUI(msg) {
+            if (msg.is_deleted) return;
+
+            const wrapper = document.createElement('div');
+            wrapper.className = `message-wrapper ${msg.sender_id === currentUser?.id ? 'self' : 'other'}`;
+            wrapper.dataset.messageId = msg.id;
+
+            const senderName = msg.display_name || msg.username || 'Unknown';
+
+            let mediaHtml = '';
+            if (msg.media_url) {
+                if (msg.media_type === 'image') {
+                    mediaHtml =
+                        `<img src="${msg.media_url}" class="message-media" onclick="window.open('${msg.media_url}','_blank')" />`;
+                } else if (msg.media_type === 'voice') {
+                    mediaHtml =
+                        `<audio controls class="message-media voice"><source src="${msg.media_url}" /></audio>`;
+                }
+            }
+
+            const isSelf = msg.sender_id === currentUser?.id;
+            const readBy = msg.readBy || [];
+
+            let tickHtml = '';
+            if (isSelf) {
+                const allUsersExceptSelf = allUsers.filter(u => u.id !== currentUser.id);
+                const allSeen = allUsersExceptSelf.every(u => readBy.includes(u.id));
+                if (allSeen && allUsersExceptSelf.length > 0) {
+                    tickHtml = `<span class="double-tick seen">🔵🔵</span>`;
+                } else if (readBy.length > 0) {
+                    tickHtml = `<span class="double-tick">✅✅</span>`;
+                } else {
+                    tickHtml = `<span class="double-tick">✅</span>`;
+                }
+            }
+
+            const time = new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            wrapper.innerHTML = `
+                <div class="message-sender">${isSelf ? 'You' : senderName}</div>
+                <div class="message-bubble">
+                    ${msg.content || ''}
+                    ${mediaHtml}
+                </div>
+                <div class="message-time">
+                    ${time}
+                    ${tickHtml}
+                </div>
+            `;
+
+            messagesArea.appendChild(wrapper);
+            scrollToBottom();
+        }
+
+        function updateMessageReads(messageId, readBy) {
+            const wrappers = messagesArea.querySelectorAll('.message-wrapper');
+            for (const wrapper of wrappers) {
+                if (wrapper.dataset.messageId == messageId) {
+                    const tick = wrapper.querySelector('.double-tick');
+                    if (tick) {
+                        const allUsersExceptSelf = allUsers.filter(u => u.id !== currentUser.id);
+                        const allSeen = allUsersExceptSelf.every(u => readBy.includes(u.id));
+                        if (allSeen && allUsersExceptSelf.length > 0) {
+                            tick.textContent = '🔵🔵';
+                            tick.className = 'double-tick seen';
+                        } else {
+                            tick.textContent = '✅✅';
+                            tick.className = 'double-tick';
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+
+        function markAllAsRead() {
+            const messageWrappers = messagesArea.querySelectorAll('.message-wrapper');
+            messageWrappers.forEach(wrapper => {
+                const msgId = wrapper.dataset.messageId;
+                if (msgId) {
+                    fetch(`/api/messages/${msgId}/read`, {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Content-Type': 'application/json'
+                        }
+                    }).catch(() => {});
+                }
+            });
+        }
+
+        async function sendMessage(content, mediaUrl = null, mediaType = null) {
+            if (!content && !mediaUrl) return;
+
+            try {
+                const res = await fetch('/api/messages', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ content, mediaUrl, mediaType })
+                });
+                if (res.ok) {
+                    const msg = await res.json();
+                    if (socket) {
+                        socket.emit('new_message', msg);
+                    }
+                    playSound('sent.mp3');
+                }
+            } catch (e) {
+                console.error('Send message error:', e);
+            }
+        }
+
+        sendBtn.addEventListener('click', () => {
+            const content = messageInput.value.trim();
+            if (content) {
+                sendMessage(content);
+                messageInput.value = '';
+            }
+        });
+
+        messageInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                sendBtn.click();
+            }
+        });
+
+        messageInput.addEventListener('input', () => {
+            if (socket && currentUser) {
+                socket.emit('typing', {
+                    userId: currentUser.id,
+                    username: currentUser.displayName || currentUser.username
+                });
+            }
+        });
+
+        attachBtn.addEventListener('click', () => {
+            photoInput.click();
+        });
+
+        photoInput.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            if (file.size > 5 * 1024 * 1024) {
+                alert('File too large. Maximum 5 MB.');
+                photoInput.value = '';
+                return;
+            }
+
+            if (!file.type.startsWith('image/')) {
+                alert('Only images are allowed.');
+                photoInput.value = '';
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('photo', file);
+
+            try {
+                const res = await fetch('/api/upload-photo', {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` },
+                    body: formData
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    sendMessage(null, data.url, 'image');
+                }
+            } catch (err) {
+                console.error('Photo upload error:', err);
+                alert('Failed to upload photo.');
+            }
+
+            photoInput.value = '';
+        });
+
+        voiceBtn.addEventListener('mousedown', startRecording);
+        voiceBtn.addEventListener('mouseup', stopRecording);
+        voiceBtn.addEventListener('touchstart', startRecording);
+        voiceBtn.addEventListener('touchend', stopRecording);
+
+        let recordingTimer = null;
+        let recordingTime = 0;
+
+        function startRecording(e) {
+            e.preventDefault();
+            if (isRecording) return;
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                alert('Voice recording not supported on this browser.');
+                return;
+            }
+
+            navigator.mediaDevices.getUserMedia({ audio: true })
+                .then((stream) => {
+                    voiceRecorder = new MediaRecorder(stream);
+                    voiceChunks = [];
+                    isRecording = true;
+                    recordingTime = 0;
+
+                    voiceRecorder.ondataavailable = (e) => {
+                        voiceChunks.push(e.data);
+                    };
+
+                    voiceRecorder.onstop = () => {
+                        const blob = new Blob(voiceChunks, { type: 'audio/webm' });
+                        if (blob.size > 0) {
+                            const reader = new FileReader();
+                            reader.onload = async () => {
+                                const base64 = reader.result;
+                                try {
+                                    const res = await fetch('/api/upload-voice', {
+                                        method: 'POST',
+                                        headers: {
+                                            'Authorization': `Bearer ${token}`,
+                                            'Content-Type': 'application/json'
+                                        },
+                                        body: JSON.stringify({ audio: base64 })
+                                    });
+                                    if (res.ok) {
+                                        const data = await res.json();
+                                        sendMessage(null, data.url, 'voice');
+                                    }
+                                } catch (err) {
+                                    console.error('Voice upload error:', err);
+                                }
+                            };
+                            reader.readAsDataURL(blob);
+                        }
+                        stream.getTracks().forEach(t => t.stop());
+                        isRecording = false;
+                        voiceBtn.textContent = '🎤';
+                    };
+
+                    voiceRecorder.start();
+                    voiceBtn.textContent = '⏺️';
+                    voiceBtn.style.color = '#ff4444';
+
+                    setTimeout(() => {
+                        if (isRecording) {
+                            stopRecording();
+                        }
+                    }, 7000);
+
+                    recordingTimer = setInterval(() => {
+                        recordingTime++;
+                        if (recordingTime >= 7) {
+                            stopRecording();
+                        }
+                    }, 1000);
+                })
+                .catch(() => {
+                    alert('Microphone access denied.');
+                });
+        }
+
+        function stopRecording() {
+            if (!isRecording) return;
+            if (voiceRecorder && voiceRecorder.state === 'recording') {
+                voiceRecorder.stop();
+            }
+            clearInterval(recordingTimer);
+            voiceBtn.textContent = '🎤';
+            voiceBtn.style.color = '#fff';
+            isRecording = false;
+        }
+
+        let typingTimeout = null;
+
+        function showTypingIndicator(username) {
+            let indicator = document.querySelector('.typing-indicator');
+            if (!indicator) {
+                indicator = document.createElement('div');
+                indicator.className = 'typing-indicator';
+                messagesArea.appendChild(indicator);
+            }
+            indicator.textContent = `${username} is typing...`;
+
+            clearTimeout(typingTimeout);
+            typingTimeout = setTimeout(() => {
+                if (indicator) indicator.remove();
+            }, 3000);
+        }
+
+        async function loadUsers() {
+            try {
+                const res = await fetch('/api/users', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    allUsers = await res.json();
+                }
+            } catch (e) {
+                console.error('Load users error:', e);
+            }
+        }
+
+        function updateUserStatus(userId, isOnline) {}
+
+        async function loadStories() {
+            try {
+                const res = await fetch('/api/stories', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    const stories = await res.json();
+                    renderStories(stories);
+                }
+            } catch (e) {
+                console.error('Load stories error:', e);
+            }
+        }
+
+        function renderStories(stories) {
+            storiesList.innerHTML = '';
+
+            const userStories = {};
+            stories.forEach(s => {
+                if (!userStories[s.user_id]) {
+                    userStories[s.user_id] = {
+                        username: s.username,
+                        displayName: s.display_name,
+                        profilePhoto: s.profile_photo,
+                        stories: []
+                    };
+                }
+                userStories[s.user_id].stories.push(s);
+            });
+
+            for (const userId in userStories) {
+                const data = userStories[userId];
+                const div = document.createElement('div');
+                div.className = 'story-item';
+                const name = data.displayName || data.username || 'Unknown';
+                div.innerHTML = `
+                    <img src="${data.profilePhoto || 'https://via.placeholder.com/44/333/fff?text=' + name[0]}" alt="${name}" />
+                    <div class="story-info">
+                        <div class="name">${name}</div>
+                        <div class="time">${data.stories.length} story${data.stories.length > 1 ? 's' : ''}</div>
+                    </div>
+                `;
+                div.addEventListener('click', () => {
+                    openStoryViewer(data.stories);
+                });
+                storiesList.appendChild(div);
+            }
+
+            if (Object.keys(userStories).length === 0) {
+                storiesList.innerHTML = '<div class="system-message">No stories yet.</div>';
+            }
+        }
+
+        addStoryBtn.addEventListener('click', () => {
+            storyInput.click();
+        });
+
+        storyInput.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            if (file.size > 15 * 1024 * 1024) {
+                alert('File too large. Maximum 15 MB.');
+                storyInput.value = '';
+                return;
+            }
+
+            if (file.type.startsWith('video/')) {
+                const video = document.createElement('video');
+                video.src = URL.createObjectURL(file);
+                await new Promise((resolve) => {
+                    video.onloadedmetadata = () => {
+                        if (video.duration > 120) {
+                            alert('Video too long. Maximum 2 minutes.');
+                            storyInput.value = '';
+                            resolve();
+                        }
+                        resolve();
+                    };
+                    video.load();
+                });
+                if (storyInput.value === '') return;
+            }
+
+            const formData = new FormData();
+            formData.append('storyMedia', file);
+
+            try {
+                const res = await fetch('/api/stories', {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` },
+                    body: formData
+                });
+                if (res.ok) {
+                    loadStories();
+                }
+            } catch (err) {
+                console.error('Story upload error:', err);
+                alert('Failed to upload story.');
+            }
+
+            storyInput.value = '';
+        });
+
+        let currentStoryIndex = 0;
+        let currentStories = [];
+
+        function openStoryViewer(stories) {
+            currentStories = stories;
+            currentStoryIndex = 0;
+            storyViewer.classList.add('active');
+            showStory(currentStoryIndex);
+        }
+
+        function showStory(index) {
+            const story = currentStories[index];
+            if (!story) {
+                closeStoryViewer();
+                return;
+            }
+
+            const name = story.display_name || story.username || 'Unknown';
+            storyViewerName.textContent = name;
+
+            if (story.media_type === 'video') {
+                storyViewerMedia.style.display = 'none';
+                storyViewerVideo.style.display = 'block';
+                storyViewerVideo.src = story.media_url;
+                storyViewerVideo.load();
+                storyViewerVideo.play();
+            } else {
+                storyViewerMedia.style.display = 'block';
+                storyViewerVideo.style.display = 'none';
+                storyViewerVideo.pause();
+                storyViewerVideo.src = '';
+                storyViewerMedia.src = story.media_url;
+            }
+
+            loadStoryView(story.id);
+
+            clearTimeout(window.storyTimeout);
+            const duration = story.media_type === 'video' ? 10000 : 5000;
+            window.storyTimeout = setTimeout(() => {
+                if (index < currentStories.length - 1) {
+                    showStory(index + 1);
+                } else {
+                    closeStoryViewer();
+                }
+            }, duration);
+        }
+
+        async function loadStoryView(storyId) {
+            try {
+                const res = await fetch(`/api/stories/${storyId}/view`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({})
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    const viewNames = data.views.map(v => v.display_name || v.username).join(', ');
+                    storyViewerViews.textContent = `Seen by: ${viewNames || 'No one yet'}`;
+                }
+            } catch (e) {
+                console.error('Story view error:', e);
+            }
+        }
+
+        document.querySelectorAll('.reaction-btn').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const reaction = btn.dataset.reaction;
+                const story = currentStories[currentStoryIndex];
+                if (!story) return;
+
+                try {
+                    await fetch(`/api/stories/${story.id}/view`, {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ reaction })
+                    });
+                    loadStoryView(story.id);
+                } catch (e) {
+                    console.error('Reaction error:', e);
+                }
+            });
+        });
+
+        function closeStoryViewer() {
+            storyViewer.classList.remove('active');
+            storyViewerVideo.pause();
+            storyViewerVideo.src = '';
+            clearTimeout(window.storyTimeout);
+        }
+
+        closeViewerBtn.addEventListener('click', closeStoryViewer);
+
+        storyViewer.addEventListener('click', (e) => {
+            if (e.target === storyViewer || e.target === storyViewerMedia || e.target === storyViewerVideo) {
+                if (currentStoryIndex < currentStories.length - 1) {
+                    clearTimeout(window.storyTimeout);
+                    showStory(currentStoryIndex + 1);
+                } else {
+                    closeStoryViewer();
+                }
+            }
+        });
+
+        let featuresData = [];
+
+        function loadFeatures() {
+            const isGod = currentUser?.isGod || false;
+
+            featuresData = [
+                { id: 'game_status', label: 'Game Status' },
+                { id: 'brainrot', label: 'Brainrot Counter' },
+                { id: 'sigma', label: 'Sigma Leaderboard' },
+                { id: 'capo', label: 'Capo Powers' },
+                { id: 'match_history', label: 'Match History' },
+                { id: 'lfg', label: 'LFG Rooms' },
+                { id: 'hall_of_fame', label: 'Hall of Fame' },
+                { id: 'squad_locker', label: 'Squad Locker' },
+                { id: 'change_nickname', label: 'Change Nickname' },
+                { id: 'change_password', label: 'Change Password' },
+                { id: 'change_bg', label: 'Change Background' },
+                { id: 'block_user', label: 'Block User' },
+                { id: 'message_search', label: 'Message Search' },
+                { id: 'create_stream', label: 'Create Stream' },
+                { id: 'join_stream', label: 'Join Stream' },
+                { id: 'sound_toggle', label: 'Sound Effects', toggle: true },
+            ];
+
+            if (isGod) {
+                featuresData.push({ id: 'god_mode', label: 'Council God', isGod: true });
+            }
+
+            renderFeatures();
+        }
+
+        function renderFeatures() {
+            featuresList.innerHTML = '';
+            featuresData.forEach(feature => {
+                const div = document.createElement('div');
+                div.className = 'feature-item';
+
+                const label = document.createElement('span');
+                label.className = 'feature-label';
+                label.textContent = feature.label;
+
+                if (feature.toggle) {
+                    const toggle = document.createElement('div');
+                    toggle.className = `toggle-switch ${soundEnabled ? 'active' : ''}`;
+                    toggle.innerHTML = `<div class="toggle-knob"></div>`;
+                    toggle.addEventListener('click', () => {
+                        soundEnabled = !soundEnabled;
+                        toggle.classList.toggle('active');
+                        fetch('/api/toggle-sound', {
+                            method: 'POST',
+                            headers: {
+                                'Authorization': `Bearer ${token}`,
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({ enabled: soundEnabled })
+                        }).catch(() => {});
+                        playSound('click.mp3');
+                    });
+                    div.appendChild(label);
+                    div.appendChild(toggle);
+                } else {
+                    div.appendChild(label);
+                    div.addEventListener('click', () => {
+                        handleFeatureClick(feature.id);
+                    });
+                }
+
+                featuresList.appendChild(div);
+            });
+        }
+
+        function handleFeatureClick(featureId) {
+            playSound('click.mp3');
+
+            switch (featureId) {
+                case 'game_status':
+                    const game = prompt('What game are you playing?');
+                    if (game !== null) {
+                        fetch('/api/update-game-status', {
+                            method: 'POST',
+                            headers: {
+                                'Authorization': `Bearer ${token}`,
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({ game })
+                        }).catch(() => {});
+                    }
+                    break;
+
+                case 'brainrot':
+                    window.open('/features/brainrot', '_blank');
+                    break;
+
+                case 'sigma':
+                    window.open('/features/sigma', '_blank');
+                    break;
+
+                case 'capo':
+                    window.open('/features/capo', '_blank');
+                    break;
+
+                case 'match_history':
+                    window.open('/features/matches', '_blank');
+                    break;
+
+                case 'lfg':
+                    window.open('/features/lfg', '_blank');
+                    break;
+
+                case 'hall_of_fame':
+                    window.open('/features/halloffame', '_blank');
+                    break;
+
+                case 'squad_locker':
+                    window.open('/features/locker', '_blank');
+                    break;
+
+                case 'change_nickname':
+                    const newName = prompt('Enter new display name:');
+                    if (newName !== null && newName.trim()) {
+                        fetch('/api/update-display-name', {
+                            method: 'POST',
+                            headers: {
+                                'Authorization': `Bearer ${token}`,
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({ displayName: newName.trim() })
+                        }).then(res => res.json()).then(data => {
+                            if (data.success) {
+                                alert('Display name updated!');
+                                currentUser.displayName = data.displayName;
+                            } else {
+                                alert(data.error || 'Failed to update name.');
+                            }
+                        }).catch(() => {});
+                    }
+                    break;
+
+                case 'change_password':
+                    const oldPwd = prompt('Enter old password:');
+                    if (!oldPwd) break;
+                    const newPwd = prompt('Enter new password:');
+                    if (!newPwd) break;
+                    const confirmPwd = prompt('Confirm new password:');
+                    if (newPwd !== confirmPwd) {
+                        alert('Passwords do not match.');
+                        break;
+                    }
+                    fetch('/api/change-password', {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ oldPassword: oldPwd, newPassword: newPwd })
+                    }).then(res => res.json()).then(data => {
+                        alert(data.success ? 'Password changed!' : data.error || 'Failed.');
+                    }).catch(() => {});
+                    break;
+
+                case 'change_bg':
+                    const bgChoice = prompt('Enter background: dark, space, fire, neon, brainrot, or custom URL');
+                    if (bgChoice !== null) {
+                        fetch('/api/update-background', {
+                            method: 'POST',
+                            headers: {
+                                'Authorization': `Bearer ${token}`,
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({ bgPreference: bgChoice })
+                        }).then(() => {
+                            if (bgChoice.startsWith('http')) {
+                                messagesArea.style.backgroundImage = `url(${bgChoice})`;
+                            } else {
+                                messagesArea.style.backgroundImage = '';
+                                messagesArea.style.backgroundColor = '#1a1a1a';
+                            }
+                        }).catch(() => {});
+                    }
+                    break;
+
+                case 'block_user':
+                    const target = prompt('Enter username to block (vote):');
+                    if (target) {
+                        fetch('/api/block-vote', {
+                            method: 'POST',
+                            headers: {
+                                'Authorization': `Bearer ${token}`,
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({ targetUsername: target })
+                        }).then(res => res.json()).then(data => {
+                            alert(data.success ? 'Vote initiated!' : data.error || 'Failed.');
+                        }).catch(() => {});
+                    }
+                    break;
+
+                case 'message_search':
+                    const query = prompt('Search messages:');
+                    if (query) {
+                        window.open(`/search?q=${encodeURIComponent(query)}`, '_blank');
+                    }
+                    break;
+
+                case 'create_stream':
+                    const videoUrl = prompt('Enter YouTube URL or upload .mp4? (youtube/upload)');
+                    if (videoUrl === 'upload') {
+                        const input = document.createElement('input');
+                        input.type = 'file';
+                        input.accept = 'video/mp4';
+                        input.onchange = async (e) => {
+                            const file = e.target.files[0];
+                            if (!file) return;
+                            const reader = new FileReader();
+                            reader.onload = async (ev) => {
+                                const base64 = ev.target.result;
+                                const res = await fetch('/api/streams', {
+                                    method: 'POST',
+                                    headers: {
+                                        'Authorization': `Bearer ${token}`,
+                                        'Content-Type': 'application/json'
+                                    },
+                                    body: JSON.stringify({ videoUrl: base64, videoType: 'local' })
+                                });
+                                const data = await res.json();
+                                openStream(data);
+                            };
+                            reader.readAsDataURL(file);
+                        };
+                        input.click();
+                    } else if (videoUrl && videoUrl.startsWith('http')) {
+                        const res = await fetch('/api/streams', {
+                            method: 'POST',
+                            headers: {
+                                'Authorization': `Bearer ${token}`,
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({ videoUrl, videoType: 'youtube' })
+                        });
+                        const data = await res.json();
+                        openStream(data);
+                    }
+                    break;
+
+                case 'join_stream':
+                    loadStreams();
+                    break;
+
+                case 'god_mode':
+                    if (currentUser?.isGod) {
+                        const targetUser = prompt('Enter username to block/unblock:');
+                        if (targetUser) {
+                            const action = prompt('Block or Unblock? (block/unblock)');
+                            if (action === 'block' || action === 'unblock') {
+                                fetch('/api/god-block', {
+                                    method: 'POST',
+                                    headers: {
+                                        'Authorization': `Bearer ${token}`,
+                                        'Content-Type': 'application/json'
+                                    },
+                                    body: JSON.stringify({ targetUsername: targetUser, action })
+                                }).then(res => res.json()).then(data => {
+                                    alert(data.success ? 'God mode action complete!' : data.error || 'Failed.');
+                                }).catch(() => {});
+                            }
+                        }
+                    }
+                    break;
+
+                default:
+                    alert('Feature coming soon!');
+            }
+        }
+
+        async function loadStreams() {
+            try {
+                const res = await fetch('/api/streams', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    const streams = await res.json();
+                    if (streams.length > 0) {
+                        const choices = streams.map((s, i) =>
+                            `${i+1}. ${s.display_name || s.username} - ${s.video_type || 'stream'}`
+                        ).join('\n');
+                        const choice = prompt(`Active streams:\n${choices}\n\nEnter number to join:`);
+                        if (choice) {
+                            const idx = parseInt(choice) - 1;
+                            if (idx >= 0 && idx < streams.length) {
+                                openStream(streams[idx]);
+                            }
+                        }
+                    } else {
+                        alert('No active streams. Create one first.');
+                    }
+                }
+            } catch (e) {
+                console.error('Load streams error:', e);
+            }
+        }
+
+        function openStream(stream) {
+            activeStreamId = stream.id;
+            isStreamHost = stream.host_user_id === currentUser?.id;
+
+            streamOverlay.classList.add('active');
+            streamHostLabel.textContent = `Host: ${stream.display_name || stream.username || 'Unknown'}`;
+
+            if (stream.video_type === 'youtube') {
+                const videoId = extractYouTubeId(stream.video_url);
+                if (videoId) {
+                    streamVideo.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+                    streamVideo.controls = false;
+                }
+            } else {
+                streamVideo.src = stream.video_url;
+                streamVideo.controls = false;
+            }
+
+            fetch(`/api/streams/${stream.id}/join`, {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${token}` }
+            }).catch(() => {});
+
+            streamChatOverlay.classList.add('active');
+            streamChatMessages.innerHTML = '';
+        }
+
+        function extractYouTubeId(url) {
+            const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&]+)/);
+            return match ? match[1] : null;
+        }
+
+        function closeStream() {
+            streamOverlay.classList.remove('active');
+            streamVideo.pause();
+            streamVideo.src = '';
+            activeStreamId = null;
+            isStreamHost = false;
+            streamChatMessages.innerHTML = '';
+        }
+
+        closeStreamBtn.addEventListener('click', () => {
+            if (isStreamHost) {
+                fetch(`/api/streams/${activeStreamId}/end`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                }).catch(() => {});
+            }
+            closeStream();
+        });
+
+        streamPlayBtn.addEventListener('click', () => {
+            if (isStreamHost && activeStreamId) {
+                streamVideo.play();
+                fetch(`/api/streams/${activeStreamId}/sync`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ action: 'play', timestamp: streamVideo.currentTime })
+                }).catch(() => {});
+            } else if (!isStreamHost) {
+                alert('Only the host can control playback.');
+            }
+        });
+
+        streamPauseBtn.addEventListener('click', () => {
+            if (isStreamHost && activeStreamId) {
+                streamVideo.pause();
+                fetch(`/api/streams/${activeStreamId}/sync`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ action: 'pause', timestamp: streamVideo.currentTime })
+                }).catch(() => {});
+            } else if (!isStreamHost) {
+                alert('Only the host can control playback.');
+            }
+        });
+
+        streamChatToggle.addEventListener('click', () => {
+            streamChatOverlay.classList.toggle('active');
+        });
+
+        streamChatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const content = streamChatInput.value.trim();
+                if (content) {
+                    if (content === 'Close:float') {
+                        streamChatOverlay.classList.remove('active');
+                        streamChatInput.value = '';
+                        return;
+                    }
+
+                    if (socket && activeStreamId) {
+                        socket.emit('stream_message', {
+                            streamId: activeStreamId,
+                            username: currentUser.displayName || currentUser.username,
+                            content
+                        });
+                        addStreamMessage(currentUser.displayName || currentUser.username, content);
+                    }
+                    streamChatInput.value = '';
+                }
+            }
+        });
+
+        function addStreamMessage(username, content) {
+            const div = document.createElement('div');
+            div.className = 'msg';
+            div.innerHTML = `<span class="sender">${username}:</span> ${content}`;
+            streamChatMessages.appendChild(div);
+            streamChatMessages.scrollTop = streamChatMessages.scrollHeight;
+        }
+
+        function playSound(file) {
+            if (!soundEnabled) return;
+            try {
+                const audio = new Audio(`/${file}`);
+                audio.volume = 0.3;
+                audio.play().catch(() => {});
+            } catch (e) {}
+        }
+
+        laaluBtn.addEventListener('click', () => {
+            loginWindow.classList.add('active');
+            playSound('click.mp3');
+        });
+
+        featuresBtn.addEventListener('click', () => {
+            featuresOverlay.classList.add('active');
+            playSound('click.mp3');
+            featureBadge.classList.remove('show');
+        });
+
+        closeFeaturesBtn.addEventListener('click', () => {
+            featuresOverlay.classList.remove('active');
+        });
+
+        kaalaBtn.addEventListener('click', () => {
+            storiesOverlay.classList.add('active');
+            loadStories();
+            playSound('click.mp3');
+        });
+
+        closeStoriesBtn.addEventListener('click', () => {
+            storiesOverlay.classList.remove('active');
+        });
+
+        featuresOverlay.addEventListener('click', (e) => {
+            if (e.target === featuresOverlay) featuresOverlay.classList.remove('active');
+        });
+
+        storiesOverlay.addEventListener('click', (e) => {
+            if (e.target === storiesOverlay) storiesOverlay.classList.remove('active');
+        });
+
+        function scrollToBottom() {
+            messagesArea.scrollTop = messagesArea.scrollHeight;
+        }
+
+        (async function init() {
+            const loggedIn = await checkAutoLogin();
+            if (!loggedIn) {
+                landingPage.style.display = 'flex';
+            }
+        })();
+
+        console.log('☠️ Kaala Council loaded.');
+        console.log('🗿 We the brainrot, we the sigma.');
+    </script>
+
+</body>
+</html>
