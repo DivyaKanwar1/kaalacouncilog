@@ -2,66 +2,213 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>Kaala Council</title>
     <link rel="icon" type="image/jpeg" href="/logo.jpg" />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        body {
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            min-height: 100dvh;
             font-family: 'JetBrains Mono', monospace;
             background-color: #1a1a1a;
             color: #ffffff;
-            height: 100vh;
             overflow: hidden;
+            position: fixed;
+            top: 0;
+            left: 0;
         }
+
+        /* ===== LANDING PAGE ===== */
         #landingPage {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            width: 100%;
             height: 100vh;
+            height: 100dvh;
             background-color: #1a1a1a;
             padding: 20px;
             text-align: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 10;
         }
+
         #landingPage .logo {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-bottom: 20px;
-            border: 3px solid #ffd700;
-            box-shadow: 0 0 60px rgba(255, 215, 0, 0.2);
+            width: 200px;
+            height: auto;
+            max-height: 200px;
+            object-fit: contain;
+            margin-bottom: 16px;
         }
+
         .landing-title {
-            font-size: 48px;
-            font-weight: 800;
+            font-size: 52px;
+            font-weight: 900;
             color: #ffd700;
-            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            text-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
             letter-spacing: 2px;
             line-height: 1.2;
+            margin-bottom: 4px;
         }
+
         .landing-sub {
-            font-size: 28px;
-            font-weight: 600;
+            font-size: 38px;
+            font-weight: 800;
             color: #ffffff;
-            margin-top: 10px;
-            opacity: 0.9;
+            margin-top: 2px;
+            opacity: 0.95;
         }
+
         .landing-image {
-            margin: 30px 0;
-            max-width: 300px;
+            margin: 20px 0;
+            max-width: 280px;
+            width: 100%;
             border-radius: 16px;
             border: 2px solid #ffd700;
         }
+
         .laalu-btn {
-            padding: 16px 60px;
-            font-size: 24px;
+            padding: 18px 70px;
+            font-size: 28px;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            background-color: #ffd700;
+            color: #1a1a1a;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+            margin-top: 10px;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.25);
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .laalu-btn:active {
+            transform: scale(0.95);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+        }
+
+        /* ===== LOGIN WINDOW ===== */
+        #loginWindow {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            background-color: rgba(0, 0, 0, 0.88);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 16px;
+        }
+
+        #loginWindow.active {
+            display: flex;
+        }
+
+        .login-box {
+            background-color: #1a1a1a;
+            padding: 32px 24px;
+            border-radius: 24px;
+            border: 1px solid #ffd700;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 0 80px rgba(255, 215, 0, 0.08);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .login-box h2 {
+            color: #ffd700;
+            font-size: 28px;
+            margin-bottom: 4px;
+        }
+
+        .login-box .sub {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .login-box input[type="text"],
+        .login-box input[type="password"] {
+            width: 100%;
+            padding: 14px 16px;
+            margin: 6px 0;
+            background-color: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 12px;
+            color: #ffffff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 15px;
+            transition: border 0.3s;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .login-box input:focus {
+            outline: none;
+            border-color: #ffd700;
+        }
+
+        .login-box .profile-upload {
+            margin: 10px 0;
+            text-align: left;
+        }
+
+        .login-box .profile-upload label {
+            display: inline-block;
+            padding: 10px 18px;
+            background-color: #2a2a2a;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background 0.3s;
+            border: 1px dashed #555;
+            touch-action: manipulation;
+        }
+
+        .login-box .profile-upload label:active {
+            background-color: #3a3a3a;
+        }
+
+        .login-box .profile-upload input[type="file"] {
+            display: none;
+        }
+
+        .login-box .profile-preview {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 8px auto;
+            border: 2px solid #ffd700;
+            display: none;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 14px;
+            font-size: 18px;
             font-weight: 700;
             font-family: 'JetBrains Mono', monospace;
             background-color: #ffd700;
@@ -69,182 +216,110 @@
             border: none;
             border-radius: 12px;
             cursor: pointer;
-            transition: all 0.3s ease;
-            letter-spacing: 2px;
-            margin-top: 10px;
-            box-shadow: 0 0 40px rgba(255, 215, 0, 0.2);
-        }
-        .laalu-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 60px rgba(255, 215, 0, 0.4);
-        }
-        #loginWindow {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.85);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-            backdrop-filter: blur(8px);
-        }
-        #loginWindow.active {
-            display: flex;
-        }
-        .login-box {
-            background-color: #1a1a1a;
-            padding: 40px;
-            border-radius: 20px;
-            border: 1px solid #ffd700;
-            width: 100%;
-            max-width: 400px;
-            text-align: center;
-            box-shadow: 0 0 80px rgba(255, 215, 0, 0.1);
-        }
-        .login-box h2 {
-            color: #ffd700;
-            font-size: 28px;
-            margin-bottom: 8px;
-        }
-        .login-box .sub {
-            color: #888;
-            font-size: 12px;
-            margin-bottom: 24px;
-        }
-        .login-box input[type="text"],
-        .login-box input[type="password"] {
-            width: 100%;
-            padding: 14px 16px;
-            margin: 8px 0;
-            background-color: #0a0a0a;
-            border: 1px solid #333;
-            border-radius: 10px;
-            color: #ffffff;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 14px;
-            transition: border 0.3s;
-        }
-        .login-box input:focus {
-            outline: none;
-            border-color: #ffd700;
-        }
-        .login-box .profile-upload {
-            margin: 12px 0;
-            text-align: left;
-        }
-        .login-box .profile-upload label {
-            display: inline-block;
-            padding: 10px 20px;
-            background-color: #2a2a2a;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 13px;
-            transition: background 0.3s;
-            border: 1px dashed #555;
-        }
-        .login-box .profile-upload label:hover {
-            background-color: #333;
-        }
-        .login-box .profile-upload input[type="file"] {
-            display: none;
-        }
-        .login-box .profile-preview {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin: 10px auto;
-            border: 2px solid #ffd700;
-            display: none;
-        }
-        .login-btn {
-            width: 100%;
-            padding: 14px;
-            margin-top: 16px;
-            font-size: 18px;
-            font-weight: 700;
-            font-family: 'JetBrains Mono', monospace;
-            background-color: #ffd700;
-            color: #1a1a1a;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
             transition: all 0.3s;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
         }
-        .login-btn:hover {
-            transform: scale(1.02);
-            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+
+        .login-btn:active {
+            transform: scale(0.96);
         }
+
         .login-error {
             color: #ff4444;
             font-size: 13px;
-            margin-top: 12px;
+            margin-top: 10px;
             display: none;
         }
+
+        /* ===== INTRO VIDEO ===== */
         #introVideoOverlay {
             display: none;
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            height: 100%;
+            height: 100vh;
+            height: 100dvh;
             background-color: #000;
             z-index: 2000;
             align-items: center;
             justify-content: center;
         }
+
         #introVideoOverlay.active {
             display: flex;
         }
+
         #introVideoOverlay video {
             max-width: 100%;
             max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
         }
+
+        /* ===== CHAT APP ===== */
         #chatApp {
             display: none;
             flex-direction: column;
+            width: 100%;
             height: 100vh;
+            height: 100dvh;
             background-color: #1a1a1a;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 5;
         }
+
         #chatApp.active {
             display: flex;
         }
+
         .chat-header {
-            padding: 12px 20px;
+            padding: 10px 14px;
             background-color: #0a0a0a;
             border-bottom: 1px solid #2a2a2a;
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-shrink: 0;
-            min-height: 60px;
+            min-height: 56px;
         }
+
         .chat-header .left {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
+            flex: 1;
+            min-width: 0;
         }
+
         .chat-header .left .brand {
             color: #ffd700;
-            font-size: 18px;
+            font-size: 15px;
             font-weight: 800;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
         }
+
         .chat-header .left .status-text {
-            font-size: 11px;
+            font-size: 10px;
             color: #666;
+            white-space: nowrap;
         }
+
         .chat-header .right {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
+            flex-shrink: 0;
         }
+
         .chat-header .right .header-btn {
-            width: 40px;
-            height: 40px;
+            width: 38px;
+            height: 38px;
             border-radius: 10px;
             border: 1px solid #2a2a2a;
             background: transparent;
@@ -256,16 +331,20 @@
             align-items: center;
             justify-content: center;
             position: relative;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
         }
-        .chat-header .right .header-btn:hover {
-            border-color: #ffd700;
-            background: #2a2a2a;
+
+        .chat-header .right .header-btn:active {
+            transform: scale(0.92);
         }
+
         .chat-header .right .header-btn img {
             width: 100%;
             height: 100%;
             object-fit: contain;
         }
+
         .chat-header .right .header-btn .badge {
             position: absolute;
             top: -4px;
@@ -281,13 +360,15 @@
             color: #fff;
             font-weight: 700;
         }
+
         .chat-header .right .header-btn .badge.show {
             display: flex;
         }
+
         .messages-area {
             flex: 1;
             overflow-y: auto;
-            padding: 16px 20px;
+            padding: 12px 14px;
             display: flex;
             flex-direction: column;
             gap: 4px;
@@ -295,43 +376,51 @@
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
+            -webkit-overflow-scrolling: touch;
         }
+
         .messages-area .message-wrapper {
             display: flex;
             flex-direction: column;
-            max-width: 75%;
+            max-width: 82%;
             animation: fadeIn 0.2s ease;
         }
+
         .messages-area .message-wrapper.self {
             align-self: flex-end;
         }
+
         .messages-area .message-wrapper.other {
             align-self: flex-start;
         }
+
         .messages-area .message-bubble {
             padding: 10px 14px;
-            border-radius: 12px;
+            border-radius: 14px;
             background-color: #2a2a2a;
             word-wrap: break-word;
-            position: relative;
             font-size: 14px;
             line-height: 1.5;
         }
+
         .messages-area .message-wrapper.self .message-bubble {
             background-color: #ffd700;
             color: #1a1a1a;
             border-bottom-right-radius: 4px;
         }
+
         .messages-area .message-wrapper.other .message-bubble {
             background-color: #2a2a2a;
             border-bottom-left-radius: 4px;
         }
+
         .messages-area .message-sender {
             font-size: 11px;
             font-weight: 700;
             color: #ffd700;
             margin-bottom: 2px;
         }
+
         .messages-area .message-time {
             font-size: 9px;
             color: #666;
@@ -341,28 +430,34 @@
             gap: 4px;
             justify-content: flex-end;
         }
+
         .messages-area .message-wrapper.self .message-time {
             color: #555;
         }
+
         .messages-area .message-time .double-tick {
             font-size: 10px;
             color: #555;
             transition: color 0.3s;
         }
+
         .messages-area .message-time .double-tick.seen {
             color: #4fc3f7;
         }
+
         .messages-area .message-media {
             max-width: 100%;
-            max-height: 300px;
-            border-radius: 8px;
+            max-height: 280px;
+            border-radius: 10px;
             margin-top: 6px;
             cursor: pointer;
         }
+
         .messages-area .message-media.voice {
-            max-height: 60px;
-            width: 200px;
+            max-height: 56px;
+            width: 180px;
         }
+
         .messages-area .system-message {
             text-align: center;
             color: #666;
@@ -370,6 +465,7 @@
             padding: 8px;
             font-style: italic;
         }
+
         .messages-area .typing-indicator {
             font-size: 12px;
             color: #888;
@@ -377,103 +473,182 @@
             font-style: italic;
             animation: pulse 1.5s infinite;
         }
+
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(6px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
         }
+
         @keyframes pulse {
-            0%,
-            100% {
-                opacity: 0.4;
-            }
-            50% {
-                opacity: 1;
-            }
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
         }
+
         .chat-input-area {
-            padding: 10px 16px;
+            padding: 8px 12px;
             background-color: #0a0a0a;
             border-top: 1px solid #2a2a2a;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             flex-shrink: 0;
         }
+
         .chat-input-area input[type="text"] {
             flex: 1;
-            padding: 12px 16px;
+            padding: 10px 14px;
             background-color: #1a1a1a;
             border: 1px solid #2a2a2a;
-            border-radius: 10px;
+            border-radius: 12px;
             color: #fff;
             font-family: 'JetBrains Mono', monospace;
             font-size: 13px;
             transition: border 0.3s;
+            min-height: 42px;
+            -webkit-appearance: none;
+            appearance: none;
         }
+
         .chat-input-area input[type="text"]:focus {
             outline: none;
             border-color: #ffd700;
         }
+
         .chat-input-area .input-btn {
             width: 40px;
             height: 40px;
-            border-radius: 10px;
+            border-radius: 12px;
             border: 1px solid #2a2a2a;
             background: transparent;
             color: #fff;
             cursor: pointer;
-            font-size: 18px;
+            font-size: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
             transition: all 0.3s;
             font-family: 'JetBrains Mono', monospace;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            flex-shrink: 0;
         }
-        .chat-input-area .input-btn:hover {
-            border-color: #ffd700;
-            background: #2a2a2a;
+
+        .chat-input-area .input-btn:active {
+            transform: scale(0.92);
         }
+
         .chat-input-area .input-btn.send-btn {
             background-color: #ffd700;
             color: #1a1a1a;
             border: none;
             font-weight: 700;
+            font-size: 18px;
         }
-        .chat-input-area .input-btn.send-btn:hover {
-            transform: scale(1.05);
+
+        /* ===== RESPONSIVE FIXES ===== */
+        @media (max-width: 480px) {
+            .landing-title {
+                font-size: 36px;
+            }
+            .landing-sub {
+                font-size: 28px;
+            }
+            .laalu-btn {
+                padding: 14px 50px;
+                font-size: 22px;
+            }
+            .landing-image {
+                max-width: 220px;
+            }
+            #landingPage .logo {
+                width: 150px;
+                max-height: 150px;
+            }
+            .login-box {
+                padding: 24px 16px;
+            }
+            .chat-header .left .brand {
+                font-size: 13px;
+            }
+            .messages-area .message-wrapper {
+                max-width: 90%;
+            }
+            .messages-area {
+                padding: 10px;
+            }
         }
-        #storiesOverlay {
+
+        @media (max-width: 380px) {
+            .landing-title {
+                font-size: 28px;
+            }
+            .landing-sub {
+                font-size: 22px;
+            }
+            .laalu-btn {
+                padding: 12px 36px;
+                font-size: 18px;
+            }
+            #landingPage .logo {
+                width: 120px;
+                max-height: 120px;
+            }
+            .landing-image {
+                max-width: 180px;
+            }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ffd700;
+            border-radius: 4px;
+        }
+
+        /* ===== OTHER OVERLAYS ===== */
+        #storiesOverlay, #featuresOverlay, #streamOverlay, #storyViewer {
             display: none;
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.92);
+            height: 100vh;
+            height: 100dvh;
             z-index: 1500;
+        }
+
+        #storiesOverlay.active,
+        #featuresOverlay.active,
+        #streamOverlay.active,
+        #storyViewer.active {
+            display: flex;
+        }
+
+        /* Simplified overlays */
+        #storiesOverlay {
+            background: rgba(0, 0, 0, 0.92);
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            padding: 16px;
         }
-        #storiesOverlay.active {
-            display: flex;
-        }
+
         .stories-container {
             width: 100%;
             max-width: 420px;
-            max-height: 90vh;
+            max-height: 85vh;
             background: #0a0a0a;
             border-radius: 20px;
             padding: 20px;
             overflow-y: auto;
             border: 1px solid #2a2a2a;
         }
+
         .stories-container .story-header {
             display: flex;
             justify-content: space-between;
@@ -483,13 +658,16 @@
             font-weight: 700;
             font-size: 18px;
         }
+
         .stories-container .story-header .close-stories {
             background: none;
             border: none;
             color: #fff;
             font-size: 24px;
             cursor: pointer;
+            padding: 4px 8px;
         }
+
         .stories-container .story-item {
             display: flex;
             align-items: center;
@@ -499,9 +677,11 @@
             cursor: pointer;
             transition: background 0.2s;
         }
-        .stories-container .story-item:hover {
+
+        .stories-container .story-item:active {
             background: #1a1a1a;
         }
+
         .stories-container .story-item img {
             width: 44px;
             height: 44px;
@@ -509,17 +689,21 @@
             object-fit: cover;
             border: 2px solid #ffd700;
         }
+
         .stories-container .story-item .story-info {
             flex: 1;
         }
+
         .stories-container .story-item .story-info .name {
             font-weight: 600;
             font-size: 14px;
         }
+
         .stories-container .story-item .story-info .time {
             font-size: 11px;
             color: #666;
         }
+
         .stories-container .add-story-btn {
             display: block;
             width: 100%;
@@ -534,125 +718,64 @@
             cursor: pointer;
             text-align: center;
             transition: all 0.3s;
+            touch-action: manipulation;
         }
-        .stories-container .add-story-btn:hover {
+
+        .stories-container .add-story-btn:active {
             background: #333;
         }
-        #storyViewer {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: #000;
-            z-index: 1600;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-        }
-        #storyViewer.active {
-            display: flex;
-        }
-        #storyViewer .story-content {
-            max-width: 100%;
-            max-height: 80vh;
-            border-radius: 12px;
-        }
-        #storyViewer .story-viewer-header {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            right: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: #fff;
-            z-index: 10;
-        }
-        #storyViewer .story-viewer-header .close-viewer {
-            background: none;
-            border: none;
-            color: #fff;
-            font-size: 28px;
-            cursor: pointer;
-        }
-        #storyViewer .story-views {
-            position: absolute;
-            bottom: 40px;
-            left: 20px;
-            right: 20px;
-            color: #aaa;
-            font-size: 13px;
-            text-align: center;
-        }
-        #storyViewer .story-reactions {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            margin-top: 10px;
-        }
-        #storyViewer .story-reactions .reaction-btn {
-            font-size: 28px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
-        #storyViewer .story-reactions .reaction-btn:hover {
-            transform: scale(1.3);
-        }
+
+        /* Features */
         #featuresOverlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
             background: rgba(0, 0, 0, 0.85);
-            z-index: 1400;
             align-items: center;
             justify-content: center;
             backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            padding: 16px;
         }
-        #featuresOverlay.active {
-            display: flex;
-        }
+
         .features-panel {
             background: #1a1a1a;
             border-radius: 20px;
-            padding: 30px;
-            max-width: 480px;
-            width: 90%;
+            padding: 24px;
+            max-width: 460px;
+            width: 100%;
             max-height: 80vh;
             overflow-y: auto;
             border: 1px solid #2a2a2a;
         }
+
         .features-panel h2 {
             color: #ffd700;
             font-size: 22px;
             margin-bottom: 16px;
             text-align: center;
         }
+
         .features-panel .feature-item {
-            padding: 12px 16px;
+            padding: 12px 14px;
             background: #0a0a0a;
             border-radius: 10px;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             cursor: pointer;
             transition: all 0.3s;
             display: flex;
             justify-content: space-between;
             align-items: center;
             border: 1px solid transparent;
+            touch-action: manipulation;
         }
-        .features-panel .feature-item:hover {
+
+        .features-panel .feature-item:active {
             border-color: #ffd700;
             background: #1a1a1a;
         }
+
         .features-panel .feature-item .feature-label {
             font-size: 14px;
         }
+
         .features-panel .close-features {
             display: block;
             width: 100%;
@@ -665,10 +788,13 @@
             font-family: 'JetBrains Mono', monospace;
             cursor: pointer;
             font-size: 14px;
+            touch-action: manipulation;
         }
-        .features-panel .close-features:hover {
+
+        .features-panel .close-features:active {
             background: #333;
         }
+
         .toggle-switch {
             width: 40px;
             height: 22px;
@@ -679,9 +805,11 @@
             transition: background 0.3s;
             flex-shrink: 0;
         }
+
         .toggle-switch.active {
             background: #ffd700;
         }
+
         .toggle-switch .toggle-knob {
             width: 18px;
             height: 18px;
@@ -692,47 +820,111 @@
             left: 2px;
             transition: transform 0.3s;
         }
+
         .toggle-switch.active .toggle-knob {
             transform: translateX(18px);
         }
-        #streamOverlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+
+        /* Story Viewer */
+        #storyViewer {
             background: #000;
-            z-index: 1700;
             flex-direction: column;
             align-items: center;
             justify-content: center;
         }
-        #streamOverlay.active {
-            display: flex;
+
+        #storyViewer .story-content {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 12px;
         }
+
+        #storyViewer .story-viewer-header {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+            z-index: 10;
+        }
+
+        #storyViewer .story-viewer-header .close-viewer {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 4px 8px;
+        }
+
+        #storyViewer .story-views {
+            position: absolute;
+            bottom: 40px;
+            left: 20px;
+            right: 20px;
+            color: #aaa;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        #storyViewer .story-reactions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        #storyViewer .story-reactions .reaction-btn {
+            font-size: 28px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s;
+            touch-action: manipulation;
+        }
+
+        #storyViewer .story-reactions .reaction-btn:active {
+            transform: scale(1.3);
+        }
+
+        /* Stream Overlay */
+        #streamOverlay {
+            background: #000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
         #streamOverlay .stream-container {
             width: 100%;
             max-width: 900px;
             position: relative;
             background: #0a0a0a;
-            border-radius: 12px;
+            border-radius: 16px;
             overflow: hidden;
         }
+
         #streamOverlay .stream-container video {
             width: 100%;
-            max-height: 70vh;
+            max-height: 65vh;
             background: #000;
         }
+
         #streamOverlay .stream-container .stream-controls {
-            padding: 12px 16px;
+            padding: 10px 14px;
             background: #1a1a1a;
             display: flex;
-            gap: 12px;
+            gap: 10px;
             align-items: center;
+            flex-wrap: wrap;
         }
+
         #streamOverlay .stream-container .stream-controls button {
-            padding: 8px 16px;
+            padding: 6px 14px;
             background: #2a2a2a;
             border: none;
             border-radius: 8px;
@@ -740,67 +932,84 @@
             font-family: 'JetBrains Mono', monospace;
             cursor: pointer;
             transition: background 0.3s;
+            touch-action: manipulation;
+            font-size: 13px;
         }
-        #streamOverlay .stream-container .stream-controls button:hover {
-            background: #333;
+
+        #streamOverlay .stream-container .stream-controls button:active {
+            background: #3a3a3a;
         }
+
         #streamOverlay .stream-container .stream-controls .host-label {
             color: #ffd700;
             font-size: 12px;
             margin-left: auto;
         }
+
         #streamOverlay .stream-container .stream-chat-toggle {
             position: absolute;
             bottom: 70px;
-            right: 16px;
+            right: 12px;
             background: #ffd700;
             color: #1a1a1a;
             border: none;
             border-radius: 50%;
-            width: 48px;
-            height: 48px;
-            font-size: 20px;
+            width: 46px;
+            height: 46px;
+            font-size: 18px;
             cursor: pointer;
             box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
             font-family: 'JetBrains Mono', monospace;
             font-weight: 700;
             z-index: 10;
+            touch-action: manipulation;
         }
+
+        #streamOverlay .stream-container .stream-chat-toggle:active {
+            transform: scale(0.92);
+        }
+
         #streamOverlay .stream-container .stream-chat-overlay {
             display: none;
             position: absolute;
             bottom: 80px;
-            right: 16px;
-            width: 280px;
-            max-height: 300px;
-            background: rgba(0, 0, 0, 0.85);
+            right: 12px;
+            width: 260px;
+            max-height: 280px;
+            background: rgba(0, 0, 0, 0.88);
             border-radius: 12px;
-            padding: 12px;
+            padding: 10px;
             backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             border: 1px solid #2a2a2a;
             flex-direction: column;
         }
+
         #streamOverlay .stream-container .stream-chat-overlay.active {
             display: flex;
         }
+
         #streamOverlay .stream-container .stream-chat-overlay .stream-chat-messages {
             flex: 1;
-            max-height: 200px;
+            max-height: 180px;
             overflow-y: auto;
             font-size: 13px;
             color: #fff;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
+
         #streamOverlay .stream-container .stream-chat-overlay .stream-chat-messages .msg {
             padding: 4px 0;
             border-bottom: 1px solid #1a1a1a;
         }
+
         #streamOverlay .stream-container .stream-chat-overlay .stream-chat-messages .msg .sender {
             color: #ffd700;
             font-weight: 600;
         }
+
         #streamOverlay .stream-container .stream-chat-overlay input {
-            padding: 8px 12px;
+            padding: 8px 10px;
             background: #1a1a1a;
             border: 1px solid #2a2a2a;
             border-radius: 8px;
@@ -809,96 +1018,42 @@
             font-size: 12px;
             width: 100%;
         }
+
         #streamOverlay .stream-container .stream-chat-overlay input:focus {
             outline: none;
             border-color: #ffd700;
         }
+
         #streamOverlay .stream-container .close-stream {
             position: absolute;
-            top: 12px;
-            right: 16px;
+            top: 10px;
+            right: 12px;
             background: rgba(0, 0, 0, 0.6);
             border: none;
             color: #fff;
-            font-size: 24px;
+            font-size: 22px;
             cursor: pointer;
             z-index: 20;
-            padding: 4px 12px;
+            padding: 2px 10px;
             border-radius: 8px;
+            touch-action: manipulation;
         }
-        @media (max-width: 600px) {
-            .landing-title {
-                font-size: 32px;
-            }
-            .landing-sub {
-                font-size: 20px;
-            }
-            .laalu-btn {
-                padding: 14px 40px;
-                font-size: 20px;
-            }
-            .login-box {
-                padding: 24px;
-                margin: 16px;
-            }
-            .chat-header .left .brand {
-                font-size: 14px;
-            }
-            .messages-area {
-                padding: 12px;
-            }
-            .messages-area .message-wrapper {
-                max-width: 90%;
-            }
-            .features-panel {
-                padding: 20px;
-                width: 95%;
-            }
-            #streamOverlay .stream-container .stream-chat-overlay {
-                width: 220px;
-                right: 8px;
-                bottom: 70px;
-            }
-            .stories-container {
-                padding: 12px;
-                max-width: 100%;
-                border-radius: 0;
-                max-height: 100vh;
-            }
-        }
-        ::-webkit-scrollbar {
-            width: 4px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0a0a0a;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #ffd700;
-            border-radius: 4px;
-        }
-        .hidden {
-            display: none !important;
-        }
-        .voice-recording-indicator {
-            color: #ff4444;
-            font-size: 12px;
-            animation: pulse 0.8s infinite;
-            padding: 4px 8px;
-        }
+
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
 
-    <!-- LANDING PAGE -->
+    <!-- ===== LANDING PAGE ===== -->
     <div id="landingPage">
         <img src="/logo.jpg" alt="Kaala Council" class="logo" />
         <div class="landing-title">obdivously bhaiiiiiii</div>
-        <div class="landing-sub">mein to efift hu</div>
+        <div class="landing-sub">mein to efift hu!!!!</div>
         <img src="/nig.jpg" alt="nig" class="landing-image" />
         <button class="laalu-btn" id="laaluBtn">Laalu</button>
     </div>
 
-    <!-- LOGIN WINDOW -->
+    <!-- ===== LOGIN WINDOW ===== -->
     <div id="loginWindow">
         <div class="login-box">
             <h2>Kaala Council</h2>
@@ -915,14 +1070,14 @@
         </div>
     </div>
 
-    <!-- INTRO VIDEO -->
+    <!-- ===== INTRO VIDEO ===== -->
     <div id="introVideoOverlay">
         <video id="introVideo" autoplay muted playsinline>
             <source src="/intro.mp4" type="video/mp4" />
         </video>
     </div>
 
-    <!-- CHAT APP -->
+    <!-- ===== CHAT APP ===== -->
     <div id="chatApp">
         <div class="chat-header">
             <div class="left">
@@ -951,7 +1106,7 @@
         </div>
     </div>
 
-    <!-- STORIES OVERLAY -->
+    <!-- ===== STORIES OVERLAY ===== -->
     <div id="storiesOverlay">
         <div class="stories-container">
             <div class="story-header">
@@ -964,7 +1119,7 @@
         </div>
     </div>
 
-    <!-- STORY VIEWER -->
+    <!-- ===== STORY VIEWER ===== -->
     <div id="storyViewer">
         <div class="story-viewer-header">
             <span id="storyViewerName">User</span>
@@ -984,7 +1139,7 @@
         </div>
     </div>
 
-    <!-- FEATURES OVERLAY -->
+    <!-- ===== FEATURES OVERLAY ===== -->
     <div id="featuresOverlay">
         <div class="features-panel">
             <h2>Council Features</h2>
@@ -993,7 +1148,7 @@
         </div>
     </div>
 
-    <!-- STREAM OVERLAY -->
+    <!-- ===== STREAM OVERLAY ===== -->
     <div id="streamOverlay">
         <div class="stream-container">
             <button class="close-stream" id="closeStreamBtn">✕</button>
@@ -1011,14 +1166,17 @@
         </div>
     </div>
 
-    <!-- JAVASCRIPT -->
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT – COMPLETE FIXED VERSION -->
+    <!-- ========================================== -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js">
     </script>
     <script>
         // ==========================================
-        // KAALA COUNCIL - COMPLETE FRONTEND
+        // KAALA COUNCIL – COMPLETE FRONTEND (FIXED)
         // ==========================================
 
+        // ===== STATE =====
         let currentUser = null;
         let socket = null;
         let token = null;
@@ -1031,6 +1189,7 @@
         let isRecording = false;
         let soundEnabled = true;
 
+        // ===== DOM REFS =====
         const landingPage = document.getElementById('landingPage');
         const loginWindow = document.getElementById('loginWindow');
         const chatApp = document.getElementById('chatApp');
@@ -1078,6 +1237,10 @@
         const streamChatInput = document.getElementById('streamChatInput');
         const featureBadge = document.getElementById('featureBadge');
 
+        // ==========================================
+        // SOCKET.IO
+        // ==========================================
+
         function connectSocket() {
             socket = io(window.location.origin, {
                 transports: ['websocket', 'polling'],
@@ -1115,7 +1278,7 @@
                 updateUserStatus(data.userId, data.isOnline);
             });
 
-            socket.on('new_story', (story) => {
+            socket.on('new_story', () => {
                 loadStories();
             });
 
@@ -1124,8 +1287,6 @@
                     loadStoryView(data.storyId);
                 }
             });
-
-            socket.on('stream_created', (stream) => {});
 
             socket.on('stream_sync', (data) => {
                 if (data.streamId === activeStreamId) {
@@ -1161,11 +1322,15 @@
                 }
             });
 
-            socket.on('block_vote_started', (data) => {
+            socket.on('block_vote_started', () => {
                 featureBadge.textContent = '1';
                 featureBadge.classList.add('show');
             });
         }
+
+        // ==========================================
+        // AUTHENTICATION
+        // ==========================================
 
         async function checkAutoLogin() {
             token = localStorage.getItem('kaala_token');
@@ -1188,6 +1353,15 @@
             return false;
         }
 
+        // ===== LAALU BUTTON – FIXED =====
+        laaluBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            console.log('Laalu button clicked!');
+            loginWindow.classList.add('active');
+            playSound('click.mp3');
+        });
+
+        // ===== LOGIN =====
         loginBtn.addEventListener('click', async () => {
             const username = loginUsername.value.trim();
             const password = loginPassword.value.trim();
@@ -1286,10 +1460,15 @@
             }
         });
 
+        // ==========================================
+        // ENTER CHAT
+        // ==========================================
+
         function enterChat() {
             landingPage.style.display = 'none';
             loginWindow.classList.remove('active');
             chatApp.classList.add('active');
+            document.body.style.overflow = 'hidden';
 
             if (!socket) {
                 connectSocket();
@@ -1309,6 +1488,10 @@
 
             statusText.textContent = 'Online';
         }
+
+        // ==========================================
+        // MESSAGES
+        // ==========================================
 
         async function loadMessages() {
             try {
@@ -1473,6 +1656,7 @@
             }
         });
 
+        // ===== ATTACH PHOTO =====
         attachBtn.addEventListener('click', () => {
             photoInput.click();
         });
@@ -1514,6 +1698,7 @@
             photoInput.value = '';
         });
 
+        // ===== VOICE NOTES =====
         voiceBtn.addEventListener('mousedown', startRecording);
         voiceBtn.addEventListener('mouseup', stopRecording);
         voiceBtn.addEventListener('touchstart', startRecording);
@@ -1605,6 +1790,7 @@
             isRecording = false;
         }
 
+        // ===== TYPING INDICATOR =====
         let typingTimeout = null;
 
         function showTypingIndicator(username) {
@@ -1622,6 +1808,7 @@
             }, 3000);
         }
 
+        // ===== USERS =====
         async function loadUsers() {
             try {
                 const res = await fetch('/api/users', {
@@ -1637,6 +1824,7 @@
 
         function updateUserStatus(userId, isOnline) {}
 
+        // ===== STORIES =====
         async function loadStories() {
             try {
                 const res = await fetch('/api/stories', {
@@ -1741,6 +1929,7 @@
             storyInput.value = '';
         });
 
+        // ===== STORY VIEWER =====
         let currentStoryIndex = 0;
         let currentStories = [];
 
@@ -1850,6 +2039,7 @@
             }
         });
 
+        // ===== FEATURES =====
         let featuresData = [];
 
         function loadFeatures() {
@@ -2124,6 +2314,7 @@
             }
         }
 
+        // ===== STREAMS =====
         async function loadStreams() {
             try {
                 const res = await fetch('/api/streams', {
@@ -2269,6 +2460,7 @@
             streamChatMessages.scrollTop = streamChatMessages.scrollHeight;
         }
 
+        // ===== SOUND EFFECTS =====
         function playSound(file) {
             if (!soundEnabled) return;
             try {
@@ -2278,11 +2470,7 @@
             } catch (e) {}
         }
 
-        laaluBtn.addEventListener('click', () => {
-            loginWindow.classList.add('active');
-            playSound('click.mp3');
-        });
-
+        // ===== UI NAVIGATION =====
         featuresBtn.addEventListener('click', () => {
             featuresOverlay.classList.add('active');
             playSound('click.mp3');
@@ -2311,9 +2499,14 @@
             if (e.target === storiesOverlay) storiesOverlay.classList.remove('active');
         });
 
+        // ===== UTILITY =====
         function scrollToBottom() {
             messagesArea.scrollTop = messagesArea.scrollHeight;
         }
+
+        // ==========================================
+        // INIT
+        // ==========================================
 
         (async function init() {
             const loggedIn = await checkAutoLogin();
