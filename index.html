@@ -26,7 +26,6 @@
             left: 0;
         }
 
-        /* ===== LANDING PAGE ===== */
         #landingPage {
             display: flex;
             flex-direction: column;
@@ -98,10 +97,8 @@
 
         .laalu-btn:active {
             transform: scale(0.95);
-            box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
         }
 
-        /* ===== LOGIN WINDOW ===== */
         #loginWindow {
             display: none;
             position: fixed;
@@ -232,7 +229,6 @@
             display: none;
         }
 
-        /* ===== INTRO VIDEO ===== */
         #introVideoOverlay {
             display: none;
             position: fixed;
@@ -259,7 +255,6 @@
             object-fit: contain;
         }
 
-        /* ===== CHAT APP ===== */
         #chatApp {
             display: none;
             flex-direction: column;
@@ -545,7 +540,6 @@
             font-size: 18px;
         }
 
-        /* ===== RESPONSIVE FIXES ===== */
         @media (max-width: 480px) {
             .landing-title {
                 font-size: 36px;
@@ -598,7 +592,6 @@
             }
         }
 
-        /* ===== SCROLLBAR ===== */
         ::-webkit-scrollbar {
             width: 4px;
         }
@@ -610,7 +603,6 @@
             border-radius: 4px;
         }
 
-        /* ===== OTHER OVERLAYS ===== */
         #storiesOverlay, #featuresOverlay, #streamOverlay, #storyViewer {
             display: none;
             position: fixed;
@@ -629,7 +621,6 @@
             display: flex;
         }
 
-        /* Simplified overlays */
         #storiesOverlay {
             background: rgba(0, 0, 0, 0.92);
             flex-direction: column;
@@ -725,7 +716,6 @@
             background: #333;
         }
 
-        /* Features */
         #featuresOverlay {
             background: rgba(0, 0, 0, 0.85);
             align-items: center;
@@ -825,7 +815,6 @@
             transform: translateX(18px);
         }
 
-        /* Story Viewer */
         #storyViewer {
             background: #000;
             flex-direction: column;
@@ -890,7 +879,6 @@
             transform: scale(1.3);
         }
 
-        /* Stream Overlay */
         #streamOverlay {
             background: #000;
             flex-direction: column;
@@ -1039,7 +1027,9 @@
             touch-action: manipulation;
         }
 
-        .hidden { display: none !important; }
+        .hidden {
+            display: none !important;
+        }
     </style>
 </head>
 <body>
@@ -1249,7 +1239,7 @@
                 reconnectionDelay: 1000
             });
 
-            socket.on('connect', () => {
+            socket.on('connect', function() {
                 console.log('🟢 Socket connected');
                 statusText.textContent = 'Online';
                 if (currentUser) {
@@ -1257,38 +1247,38 @@
                 }
             });
 
-            socket.on('disconnect', () => {
+            socket.on('disconnect', function() {
                 console.log('🔴 Socket disconnected');
                 statusText.textContent = 'Offline';
             });
 
-            socket.on('new_message', (msg) => {
+            socket.on('new_message', function(msg) {
                 addMessageToUI(msg);
             });
 
-            socket.on('message_read', (data) => {
+            socket.on('message_read', function(data) {
                 updateMessageReads(data.messageId, data.readBy);
             });
 
-            socket.on('user_typing', (data) => {
+            socket.on('user_typing', function(data) {
                 showTypingIndicator(data.username);
             });
 
-            socket.on('status_update', (data) => {
+            socket.on('status_update', function(data) {
                 updateUserStatus(data.userId, data.isOnline);
             });
 
-            socket.on('new_story', () => {
+            socket.on('new_story', function() {
                 loadStories();
             });
 
-            socket.on('story_viewed', (data) => {
+            socket.on('story_viewed', function(data) {
                 if (storyViewer.classList.contains('active')) {
                     loadStoryView(data.storyId);
                 }
             });
 
-            socket.on('stream_sync', (data) => {
+            socket.on('stream_sync', function(data) {
                 if (data.streamId === activeStreamId) {
                     if (data.action === 'play') streamVideo.play();
                     else if (data.action === 'pause') streamVideo.pause();
@@ -1296,33 +1286,33 @@
                 }
             });
 
-            socket.on('stream_message', (data) => {
+            socket.on('stream_message', function(data) {
                 if (data.streamId === activeStreamId) {
                     addStreamMessage(data.username, data.content);
                 }
             });
 
-            socket.on('stream_ended', (data) => {
+            socket.on('stream_ended', function(data) {
                 if (data.streamId === activeStreamId) {
                     closeStream();
                 }
             });
 
-            socket.on('user_blocked', (data) => {
+            socket.on('user_blocked', function(data) {
                 if (currentUser && data.userId === currentUser.id) {
                     alert('You have been blocked by the Council until midnight.');
                     location.reload();
                 }
             });
 
-            socket.on('user_unblocked', (data) => {
+            socket.on('user_unblocked', function(data) {
                 if (currentUser && data.userId === currentUser.id) {
                     alert('You have been unblocked by the Council.');
                     location.reload();
                 }
             });
 
-            socket.on('block_vote_started', () => {
+            socket.on('block_vote_started', function() {
                 featureBadge.textContent = '1';
                 featureBadge.classList.add('show');
             });
@@ -1338,7 +1328,7 @@
 
             try {
                 const res = await fetch('/api/auto-login', {
-                    headers: { 'Authorization': `Bearer ${token}` }
+                    headers: { 'Authorization': 'Bearer ' + token }
                 });
                 if (res.ok) {
                     const data = await res.json();
@@ -1353,16 +1343,25 @@
             return false;
         }
 
-        // ===== LAALU BUTTON – FIXED =====
+        // ===== LAALU BUTTON – OPENS NEW WINDOW (POPUP) =====
         laaluBtn.addEventListener('click', function(e) {
             e.preventDefault();
-            console.log('Laalu button clicked!');
-            loginWindow.classList.add('active');
-            playSound('click.mp3');
+            console.log('Laalu button clicked! Opening login window...');
+            // Open login as a new popup window
+            const loginWindowWidth = 420;
+            const loginWindowHeight = 520;
+            const left = (screen.width - loginWindowWidth) / 2;
+            const top = (screen.height - loginWindowHeight) / 2;
+            window.open(
+                '/login',
+                'KaalaCouncilLogin',
+                'width=' + loginWindowWidth + ',height=' + loginWindowHeight + ',left=' + left + ',top=' + top +
+                ',resizable=yes,scrollbars=yes'
+            );
         });
 
         // ===== LOGIN =====
-        loginBtn.addEventListener('click', async () => {
+        loginBtn.addEventListener('click', async function() {
             const username = loginUsername.value.trim();
             const password = loginPassword.value.trim();
 
@@ -1380,7 +1379,7 @@
                 const res = await fetch('/api/login', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ username, password })
+                    body: JSON.stringify({ username: username, password: password })
                 });
 
                 const data = await res.json();
@@ -1399,7 +1398,7 @@
                     try {
                         const uploadRes = await fetch('/api/update-profile-photo', {
                             method: 'POST',
-                            headers: { 'Authorization': `Bearer ${data.token}` },
+                            headers: { 'Authorization': 'Bearer ' + data.token },
                             body: formData
                         });
                         const uploadData = await uploadRes.json();
@@ -1417,16 +1416,18 @@
                 if (profilePhoto) currentUser.profilePhoto = profilePhoto;
                 soundEnabled = data.user.soundEnabled !== false;
 
+                // Close login window
                 loginWindow.classList.remove('active');
+                // Show intro
                 introOverlay.classList.add('active');
                 introVideo.play();
 
-                introVideo.onended = () => {
+                introVideo.onended = function() {
                     introOverlay.classList.remove('active');
                     enterChat();
                 };
 
-                setTimeout(() => {
+                setTimeout(function() {
                     if (introOverlay.classList.contains('active')) {
                         introOverlay.classList.remove('active');
                         enterChat();
@@ -1441,18 +1442,18 @@
             }
         });
 
-        loginPassword.addEventListener('keydown', (e) => {
+        loginPassword.addEventListener('keydown', function(e) {
             if (e.key === 'Enter') loginBtn.click();
         });
-        loginUsername.addEventListener('keydown', (e) => {
+        loginUsername.addEventListener('keydown', function(e) {
             if (e.key === 'Enter') loginPassword.focus();
         });
 
-        profilePhotoInput.addEventListener('change', (e) => {
+        profilePhotoInput.addEventListener('change', function(e) {
             const file = e.target.files[0];
             if (file) {
                 const reader = new FileReader();
-                reader.onload = (ev) => {
+                reader.onload = function(ev) {
                     profilePreview.src = ev.target.result;
                     profilePreview.style.display = 'block';
                 };
@@ -1480,7 +1481,7 @@
             loadFeatures();
             loadStreams();
 
-            setInterval(() => {
+            setInterval(function() {
                 if (socket && currentUser) {
                     socket.emit('user_online', currentUser.id);
                 }
@@ -1496,7 +1497,7 @@
         async function loadMessages() {
             try {
                 const res = await fetch('/api/messages', {
-                    headers: { 'Authorization': `Bearer ${token}` }
+                    headers: { 'Authorization': 'Bearer ' + token }
                 });
                 if (res.ok) {
                     const data = await res.json();
@@ -1511,7 +1512,7 @@
 
         function renderMessages() {
             messagesArea.innerHTML = '';
-            messages.forEach(msg => {
+            messages.forEach(function(msg) {
                 addMessageToUI(msg);
             });
             scrollToBottom();
@@ -1521,7 +1522,7 @@
             if (msg.is_deleted) return;
 
             const wrapper = document.createElement('div');
-            wrapper.className = `message-wrapper ${msg.sender_id === currentUser?.id ? 'self' : 'other'}`;
+            wrapper.className = 'message-wrapper ' + (msg.sender_id === currentUser?.id ? 'self' : 'other');
             wrapper.dataset.messageId = msg.id;
 
             const senderName = msg.display_name || msg.username || 'Unknown';
@@ -1530,10 +1531,11 @@
             if (msg.media_url) {
                 if (msg.media_type === 'image') {
                     mediaHtml =
-                        `<img src="${msg.media_url}" class="message-media" onclick="window.open('${msg.media_url}','_blank')" />`;
+                        '<img src="' + msg.media_url + '" class="message-media" onclick="window.open(\'' + msg
+                        .media_url + '\',\'_blank\')" />';
                 } else if (msg.media_type === 'voice') {
-                    mediaHtml =
-                        `<audio controls class="message-media voice"><source src="${msg.media_url}" /></audio>`;
+                    mediaHtml = '<audio controls class="message-media voice"><source src="' + msg.media_url +
+                        '" /></audio>';
                 }
             }
 
@@ -1542,30 +1544,29 @@
 
             let tickHtml = '';
             if (isSelf) {
-                const allUsersExceptSelf = allUsers.filter(u => u.id !== currentUser.id);
-                const allSeen = allUsersExceptSelf.every(u => readBy.includes(u.id));
+                const allUsersExceptSelf = allUsers.filter(function(u) { return u.id !== currentUser.id; });
+                const allSeen = allUsersExceptSelf.every(function(u) { return readBy.includes(u.id); });
                 if (allSeen && allUsersExceptSelf.length > 0) {
-                    tickHtml = `<span class="double-tick seen">🔵🔵</span>`;
+                    tickHtml = '<span class="double-tick seen">🔵🔵</span>';
                 } else if (readBy.length > 0) {
-                    tickHtml = `<span class="double-tick">✅✅</span>`;
+                    tickHtml = '<span class="double-tick">✅✅</span>';
                 } else {
-                    tickHtml = `<span class="double-tick">✅</span>`;
+                    tickHtml = '<span class="double-tick">✅</span>';
                 }
             }
 
             const time = new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-            wrapper.innerHTML = `
-                <div class="message-sender">${isSelf ? 'You' : senderName}</div>
-                <div class="message-bubble">
-                    ${msg.content || ''}
-                    ${mediaHtml}
-                </div>
-                <div class="message-time">
-                    ${time}
-                    ${tickHtml}
-                </div>
-            `;
+            wrapper.innerHTML =
+                '<div class="message-sender">' + (isSelf ? 'You' : senderName) + '</div>' +
+                '<div class="message-bubble">' +
+                (msg.content || '') +
+                mediaHtml +
+                '</div>' +
+                '<div class="message-time">' +
+                time +
+                tickHtml +
+                '</div>';
 
             messagesArea.appendChild(wrapper);
             scrollToBottom();
@@ -1573,12 +1574,13 @@
 
         function updateMessageReads(messageId, readBy) {
             const wrappers = messagesArea.querySelectorAll('.message-wrapper');
-            for (const wrapper of wrappers) {
+            for (let i = 0; i < wrappers.length; i++) {
+                const wrapper = wrappers[i];
                 if (wrapper.dataset.messageId == messageId) {
                     const tick = wrapper.querySelector('.double-tick');
                     if (tick) {
-                        const allUsersExceptSelf = allUsers.filter(u => u.id !== currentUser.id);
-                        const allSeen = allUsersExceptSelf.every(u => readBy.includes(u.id));
+                        const allUsersExceptSelf = allUsers.filter(function(u) { return u.id !== currentUser.id; });
+                        const allSeen = allUsersExceptSelf.every(function(u) { return readBy.includes(u.id); });
                         if (allSeen && allUsersExceptSelf.length > 0) {
                             tick.textContent = '🔵🔵';
                             tick.className = 'double-tick seen';
@@ -1594,31 +1596,32 @@
 
         function markAllAsRead() {
             const messageWrappers = messagesArea.querySelectorAll('.message-wrapper');
-            messageWrappers.forEach(wrapper => {
+            messageWrappers.forEach(function(wrapper) {
                 const msgId = wrapper.dataset.messageId;
                 if (msgId) {
-                    fetch(`/api/messages/${msgId}/read`, {
+                    fetch('/api/messages/' + msgId + '/read', {
                         method: 'POST',
                         headers: {
-                            'Authorization': `Bearer ${token}`,
+                            'Authorization': 'Bearer ' + token,
                             'Content-Type': 'application/json'
                         }
-                    }).catch(() => {});
+                    }).catch(function() {});
                 }
             });
         }
 
-        async function sendMessage(content, mediaUrl = null, mediaType = null) {
+        async function sendMessage(content, mediaUrl, mediaType) {
             if (!content && !mediaUrl) return;
 
             try {
                 const res = await fetch('/api/messages', {
                     method: 'POST',
                     headers: {
-                        'Authorization': `Bearer ${token}`,
+                        'Authorization': 'Bearer ' + token,
                         'Content-Type': 'application/json'
                     },
-                    body: JSON.stringify({ content, mediaUrl, mediaType })
+                    body: JSON.stringify({ content: content, mediaUrl: mediaUrl || null, mediaType: mediaType ||
+                            null })
                 });
                 if (res.ok) {
                     const msg = await res.json();
@@ -1632,7 +1635,7 @@
             }
         }
 
-        sendBtn.addEventListener('click', () => {
+        sendBtn.addEventListener('click', function() {
             const content = messageInput.value.trim();
             if (content) {
                 sendMessage(content);
@@ -1640,14 +1643,14 @@
             }
         });
 
-        messageInput.addEventListener('keydown', (e) => {
+        messageInput.addEventListener('keydown', function(e) {
             if (e.key === 'Enter') {
                 e.preventDefault();
                 sendBtn.click();
             }
         });
 
-        messageInput.addEventListener('input', () => {
+        messageInput.addEventListener('input', function() {
             if (socket && currentUser) {
                 socket.emit('typing', {
                     userId: currentUser.id,
@@ -1657,11 +1660,11 @@
         });
 
         // ===== ATTACH PHOTO =====
-        attachBtn.addEventListener('click', () => {
+        attachBtn.addEventListener('click', function() {
             photoInput.click();
         });
 
-        photoInput.addEventListener('change', async (e) => {
+        photoInput.addEventListener('change', async function(e) {
             const file = e.target.files[0];
             if (!file) return;
 
@@ -1683,7 +1686,7 @@
             try {
                 const res = await fetch('/api/upload-photo', {
                     method: 'POST',
-                    headers: { 'Authorization': `Bearer ${token}` },
+                    headers: { 'Authorization': 'Bearer ' + token },
                     body: formData
                 });
                 if (res.ok) {
@@ -1717,27 +1720,27 @@
             }
 
             navigator.mediaDevices.getUserMedia({ audio: true })
-                .then((stream) => {
+                .then(function(stream) {
                     voiceRecorder = new MediaRecorder(stream);
                     voiceChunks = [];
                     isRecording = true;
                     recordingTime = 0;
 
-                    voiceRecorder.ondataavailable = (e) => {
+                    voiceRecorder.ondataavailable = function(e) {
                         voiceChunks.push(e.data);
                     };
 
-                    voiceRecorder.onstop = () => {
+                    voiceRecorder.onstop = function() {
                         const blob = new Blob(voiceChunks, { type: 'audio/webm' });
                         if (blob.size > 0) {
                             const reader = new FileReader();
-                            reader.onload = async () => {
+                            reader.onload = async function() {
                                 const base64 = reader.result;
                                 try {
                                     const res = await fetch('/api/upload-voice', {
                                         method: 'POST',
                                         headers: {
-                                            'Authorization': `Bearer ${token}`,
+                                            'Authorization': 'Bearer ' + token,
                                             'Content-Type': 'application/json'
                                         },
                                         body: JSON.stringify({ audio: base64 })
@@ -1752,7 +1755,7 @@
                             };
                             reader.readAsDataURL(blob);
                         }
-                        stream.getTracks().forEach(t => t.stop());
+                        stream.getTracks().forEach(function(t) { t.stop(); });
                         isRecording = false;
                         voiceBtn.textContent = '🎤';
                     };
@@ -1761,20 +1764,20 @@
                     voiceBtn.textContent = '⏺️';
                     voiceBtn.style.color = '#ff4444';
 
-                    setTimeout(() => {
+                    setTimeout(function() {
                         if (isRecording) {
                             stopRecording();
                         }
                     }, 7000);
 
-                    recordingTimer = setInterval(() => {
+                    recordingTimer = setInterval(function() {
                         recordingTime++;
                         if (recordingTime >= 7) {
                             stopRecording();
                         }
                     }, 1000);
                 })
-                .catch(() => {
+                .catch(function() {
                     alert('Microphone access denied.');
                 });
         }
@@ -1800,10 +1803,10 @@
                 indicator.className = 'typing-indicator';
                 messagesArea.appendChild(indicator);
             }
-            indicator.textContent = `${username} is typing...`;
+            indicator.textContent = username + ' is typing...';
 
             clearTimeout(typingTimeout);
-            typingTimeout = setTimeout(() => {
+            typingTimeout = setTimeout(function() {
                 if (indicator) indicator.remove();
             }, 3000);
         }
@@ -1812,7 +1815,7 @@
         async function loadUsers() {
             try {
                 const res = await fetch('/api/users', {
-                    headers: { 'Authorization': `Bearer ${token}` }
+                    headers: { 'Authorization': 'Bearer ' + token }
                 });
                 if (res.ok) {
                     allUsers = await res.json();
@@ -1828,7 +1831,7 @@
         async function loadStories() {
             try {
                 const res = await fetch('/api/stories', {
-                    headers: { 'Authorization': `Bearer ${token}` }
+                    headers: { 'Authorization': 'Bearer ' + token }
                 });
                 if (res.ok) {
                     const stories = await res.json();
@@ -1843,7 +1846,7 @@
             storiesList.innerHTML = '';
 
             const userStories = {};
-            stories.forEach(s => {
+            stories.forEach(function(s) {
                 if (!userStories[s.user_id]) {
                     userStories[s.user_id] = {
                         username: s.username,
@@ -1855,19 +1858,20 @@
                 userStories[s.user_id].stories.push(s);
             });
 
-            for (const userId in userStories) {
-                const data = userStories[userId];
-                const div = document.createElement('div');
+            for (var userId in userStories) {
+                var data = userStories[userId];
+                var div = document.createElement('div');
                 div.className = 'story-item';
-                const name = data.displayName || data.username || 'Unknown';
-                div.innerHTML = `
-                    <img src="${data.profilePhoto || 'https://via.placeholder.com/44/333/fff?text=' + name[0]}" alt="${name}" />
-                    <div class="story-info">
-                        <div class="name">${name}</div>
-                        <div class="time">${data.stories.length} story${data.stories.length > 1 ? 's' : ''}</div>
-                    </div>
-                `;
-                div.addEventListener('click', () => {
+                var name = data.displayName || data.username || 'Unknown';
+                div.innerHTML =
+                    '<img src="' + (data.profilePhoto || 'https://via.placeholder.com/44/333/fff?text=' + name[0]) +
+                    '" alt="' + name + '" />' +
+                    '<div class="story-info">' +
+                    '<div class="name">' + name + '</div>' +
+                    '<div class="time">' + data.stories.length + ' story' + (data.stories.length > 1 ? 's' : '') +
+                    '</div>' +
+                    '</div>';
+                div.addEventListener('click', function() {
                     openStoryViewer(data.stories);
                 });
                 storiesList.appendChild(div);
@@ -1878,12 +1882,12 @@
             }
         }
 
-        addStoryBtn.addEventListener('click', () => {
+        addStoryBtn.addEventListener('click', function() {
             storyInput.click();
         });
 
-        storyInput.addEventListener('change', async (e) => {
-            const file = e.target.files[0];
+        storyInput.addEventListener('change', async function(e) {
+            var file = e.target.files[0];
             if (!file) return;
 
             if (file.size > 15 * 1024 * 1024) {
@@ -1893,10 +1897,10 @@
             }
 
             if (file.type.startsWith('video/')) {
-                const video = document.createElement('video');
+                var video = document.createElement('video');
                 video.src = URL.createObjectURL(file);
-                await new Promise((resolve) => {
-                    video.onloadedmetadata = () => {
+                await new Promise(function(resolve) {
+                    video.onloadedmetadata = function() {
                         if (video.duration > 120) {
                             alert('Video too long. Maximum 2 minutes.');
                             storyInput.value = '';
@@ -1909,13 +1913,13 @@
                 if (storyInput.value === '') return;
             }
 
-            const formData = new FormData();
+            var formData = new FormData();
             formData.append('storyMedia', file);
 
             try {
-                const res = await fetch('/api/stories', {
+                var res = await fetch('/api/stories', {
                     method: 'POST',
-                    headers: { 'Authorization': `Bearer ${token}` },
+                    headers: { 'Authorization': 'Bearer ' + token },
                     body: formData
                 });
                 if (res.ok) {
@@ -1930,8 +1934,8 @@
         });
 
         // ===== STORY VIEWER =====
-        let currentStoryIndex = 0;
-        let currentStories = [];
+        var currentStoryIndex = 0;
+        var currentStories = [];
 
         function openStoryViewer(stories) {
             currentStories = stories;
@@ -1941,13 +1945,13 @@
         }
 
         function showStory(index) {
-            const story = currentStories[index];
+            var story = currentStories[index];
             if (!story) {
                 closeStoryViewer();
                 return;
             }
 
-            const name = story.display_name || story.username || 'Unknown';
+            var name = story.display_name || story.username || 'Unknown';
             storyViewerName.textContent = name;
 
             if (story.media_type === 'video') {
@@ -1967,8 +1971,8 @@
             loadStoryView(story.id);
 
             clearTimeout(window.storyTimeout);
-            const duration = story.media_type === 'video' ? 10000 : 5000;
-            window.storyTimeout = setTimeout(() => {
+            var duration = story.media_type === 'video' ? 10000 : 5000;
+            window.storyTimeout = setTimeout(function() {
                 if (index < currentStories.length - 1) {
                     showStory(index + 1);
                 } else {
@@ -1979,38 +1983,38 @@
 
         async function loadStoryView(storyId) {
             try {
-                const res = await fetch(`/api/stories/${storyId}/view`, {
+                var res = await fetch('/api/stories/' + storyId + '/view', {
                     method: 'POST',
                     headers: {
-                        'Authorization': `Bearer ${token}`,
+                        'Authorization': 'Bearer ' + token,
                         'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({})
                 });
                 if (res.ok) {
-                    const data = await res.json();
-                    const viewNames = data.views.map(v => v.display_name || v.username).join(', ');
-                    storyViewerViews.textContent = `Seen by: ${viewNames || 'No one yet'}`;
+                    var data = await res.json();
+                    var viewNames = data.views.map(function(v) { return v.display_name || v.username; }).join(', ');
+                    storyViewerViews.textContent = 'Seen by: ' + (viewNames || 'No one yet');
                 }
             } catch (e) {
                 console.error('Story view error:', e);
             }
         }
 
-        document.querySelectorAll('.reaction-btn').forEach(btn => {
-            btn.addEventListener('click', async () => {
-                const reaction = btn.dataset.reaction;
-                const story = currentStories[currentStoryIndex];
+        document.querySelectorAll('.reaction-btn').forEach(function(btn) {
+            btn.addEventListener('click', async function() {
+                var reaction = btn.dataset.reaction;
+                var story = currentStories[currentStoryIndex];
                 if (!story) return;
 
                 try {
-                    await fetch(`/api/stories/${story.id}/view`, {
+                    await fetch('/api/stories/' + story.id + '/view', {
                         method: 'POST',
                         headers: {
-                            'Authorization': `Bearer ${token}`,
+                            'Authorization': 'Bearer ' + token,
                             'Content-Type': 'application/json'
                         },
-                        body: JSON.stringify({ reaction })
+                        body: JSON.stringify({ reaction: reaction })
                     });
                     loadStoryView(story.id);
                 } catch (e) {
@@ -2028,7 +2032,7 @@
 
         closeViewerBtn.addEventListener('click', closeStoryViewer);
 
-        storyViewer.addEventListener('click', (e) => {
+        storyViewer.addEventListener('click', function(e) {
             if (e.target === storyViewer || e.target === storyViewerMedia || e.target === storyViewerVideo) {
                 if (currentStoryIndex < currentStories.length - 1) {
                     clearTimeout(window.storyTimeout);
@@ -2040,10 +2044,10 @@
         });
 
         // ===== FEATURES =====
-        let featuresData = [];
+        var featuresData = [];
 
         function loadFeatures() {
-            const isGod = currentUser?.isGod || false;
+            var isGod = currentUser?.isGod || false;
 
             featuresData = [
                 { id: 'game_status', label: 'Game Status' },
@@ -2073,36 +2077,36 @@
 
         function renderFeatures() {
             featuresList.innerHTML = '';
-            featuresData.forEach(feature => {
-                const div = document.createElement('div');
+            featuresData.forEach(function(feature) {
+                var div = document.createElement('div');
                 div.className = 'feature-item';
 
-                const label = document.createElement('span');
+                var label = document.createElement('span');
                 label.className = 'feature-label';
                 label.textContent = feature.label;
 
                 if (feature.toggle) {
-                    const toggle = document.createElement('div');
-                    toggle.className = `toggle-switch ${soundEnabled ? 'active' : ''}`;
-                    toggle.innerHTML = `<div class="toggle-knob"></div>`;
-                    toggle.addEventListener('click', () => {
+                    var toggle = document.createElement('div');
+                    toggle.className = 'toggle-switch ' + (soundEnabled ? 'active' : '');
+                    toggle.innerHTML = '<div class="toggle-knob"></div>';
+                    toggle.addEventListener('click', function() {
                         soundEnabled = !soundEnabled;
                         toggle.classList.toggle('active');
                         fetch('/api/toggle-sound', {
                             method: 'POST',
                             headers: {
-                                'Authorization': `Bearer ${token}`,
+                                'Authorization': 'Bearer ' + token,
                                 'Content-Type': 'application/json'
                             },
                             body: JSON.stringify({ enabled: soundEnabled })
-                        }).catch(() => {});
+                        }).catch(function() {});
                         playSound('click.mp3');
                     });
                     div.appendChild(label);
                     div.appendChild(toggle);
                 } else {
                     div.appendChild(label);
-                    div.addEventListener('click', () => {
+                    div.addEventListener('click', function() {
                         handleFeatureClick(feature.id);
                     });
                 }
@@ -2116,16 +2120,16 @@
 
             switch (featureId) {
                 case 'game_status':
-                    const game = prompt('What game are you playing?');
+                    var game = prompt('What game are you playing?');
                     if (game !== null) {
                         fetch('/api/update-game-status', {
                             method: 'POST',
                             headers: {
-                                'Authorization': `Bearer ${token}`,
+                                'Authorization': 'Bearer ' + token,
                                 'Content-Type': 'application/json'
                             },
-                            body: JSON.stringify({ game })
-                        }).catch(() => {});
+                            body: JSON.stringify({ game: game })
+                        }).catch(function() {});
                     }
                     break;
 
@@ -2158,32 +2162,32 @@
                     break;
 
                 case 'change_nickname':
-                    const newName = prompt('Enter new display name:');
+                    var newName = prompt('Enter new display name:');
                     if (newName !== null && newName.trim()) {
                         fetch('/api/update-display-name', {
                             method: 'POST',
                             headers: {
-                                'Authorization': `Bearer ${token}`,
+                                'Authorization': 'Bearer ' + token,
                                 'Content-Type': 'application/json'
                             },
                             body: JSON.stringify({ displayName: newName.trim() })
-                        }).then(res => res.json()).then(data => {
+                        }).then(function(res) { return res.json(); }).then(function(data) {
                             if (data.success) {
                                 alert('Display name updated!');
                                 currentUser.displayName = data.displayName;
                             } else {
                                 alert(data.error || 'Failed to update name.');
                             }
-                        }).catch(() => {});
+                        }).catch(function() {});
                     }
                     break;
 
                 case 'change_password':
-                    const oldPwd = prompt('Enter old password:');
+                    var oldPwd = prompt('Enter old password:');
                     if (!oldPwd) break;
-                    const newPwd = prompt('Enter new password:');
+                    var newPwd = prompt('Enter new password:');
                     if (!newPwd) break;
-                    const confirmPwd = prompt('Confirm new password:');
+                    var confirmPwd = prompt('Confirm new password:');
                     if (newPwd !== confirmPwd) {
                         alert('Passwords do not match.');
                         break;
@@ -2191,95 +2195,97 @@
                     fetch('/api/change-password', {
                         method: 'POST',
                         headers: {
-                            'Authorization': `Bearer ${token}`,
+                            'Authorization': 'Bearer ' + token,
                             'Content-Type': 'application/json'
                         },
                         body: JSON.stringify({ oldPassword: oldPwd, newPassword: newPwd })
-                    }).then(res => res.json()).then(data => {
+                    }).then(function(res) { return res.json(); }).then(function(data) {
                         alert(data.success ? 'Password changed!' : data.error || 'Failed.');
-                    }).catch(() => {});
+                    }).catch(function() {});
                     break;
 
                 case 'change_bg':
-                    const bgChoice = prompt('Enter background: dark, space, fire, neon, brainrot, or custom URL');
+                    var bgChoice = prompt(
+                    'Enter background: dark, space, fire, neon, brainrot, or custom URL');
                     if (bgChoice !== null) {
                         fetch('/api/update-background', {
                             method: 'POST',
                             headers: {
-                                'Authorization': `Bearer ${token}`,
+                                'Authorization': 'Bearer ' + token,
                                 'Content-Type': 'application/json'
                             },
                             body: JSON.stringify({ bgPreference: bgChoice })
-                        }).then(() => {
+                        }).then(function() {
                             if (bgChoice.startsWith('http')) {
-                                messagesArea.style.backgroundImage = `url(${bgChoice})`;
+                                messagesArea.style.backgroundImage = 'url(' + bgChoice + ')';
                             } else {
                                 messagesArea.style.backgroundImage = '';
                                 messagesArea.style.backgroundColor = '#1a1a1a';
                             }
-                        }).catch(() => {});
+                        }).catch(function() {});
                     }
                     break;
 
                 case 'block_user':
-                    const target = prompt('Enter username to block (vote):');
+                    var target = prompt('Enter username to block (vote):');
                     if (target) {
                         fetch('/api/block-vote', {
                             method: 'POST',
                             headers: {
-                                'Authorization': `Bearer ${token}`,
+                                'Authorization': 'Bearer ' + token,
                                 'Content-Type': 'application/json'
                             },
                             body: JSON.stringify({ targetUsername: target })
-                        }).then(res => res.json()).then(data => {
+                        }).then(function(res) { return res.json(); }).then(function(data) {
                             alert(data.success ? 'Vote initiated!' : data.error || 'Failed.');
-                        }).catch(() => {});
+                        }).catch(function() {});
                     }
                     break;
 
                 case 'message_search':
-                    const query = prompt('Search messages:');
+                    var query = prompt('Search messages:');
                     if (query) {
-                        window.open(`/search?q=${encodeURIComponent(query)}`, '_blank');
+                        window.open('/search?q=' + encodeURIComponent(query), '_blank');
                     }
                     break;
 
                 case 'create_stream':
-                    const videoUrl = prompt('Enter YouTube URL or upload .mp4? (youtube/upload)');
+                    var videoUrl = prompt('Enter YouTube URL or upload .mp4? (youtube/upload)');
                     if (videoUrl === 'upload') {
-                        const input = document.createElement('input');
+                        var input = document.createElement('input');
                         input.type = 'file';
                         input.accept = 'video/mp4';
-                        input.onchange = async (e) => {
-                            const file = e.target.files[0];
+                        input.onchange = async function(e) {
+                            var file = e.target.files[0];
                             if (!file) return;
-                            const reader = new FileReader();
-                            reader.onload = async (ev) => {
-                                const base64 = ev.target.result;
-                                const res = await fetch('/api/streams', {
+                            var reader = new FileReader();
+                            reader.onload = async function(ev) {
+                                var base64 = ev.target.result;
+                                var res = await fetch('/api/streams', {
                                     method: 'POST',
                                     headers: {
-                                        'Authorization': `Bearer ${token}`,
+                                        'Authorization': 'Bearer ' + token,
                                         'Content-Type': 'application/json'
                                     },
-                                    body: JSON.stringify({ videoUrl: base64, videoType: 'local' })
+                                    body: JSON.stringify({ videoUrl: base64,
+                                        videoType: 'local' })
                                 });
-                                const data = await res.json();
+                                var data = await res.json();
                                 openStream(data);
                             };
                             reader.readAsDataURL(file);
                         };
                         input.click();
                     } else if (videoUrl && videoUrl.startsWith('http')) {
-                        const res = await fetch('/api/streams', {
+                        var res = await fetch('/api/streams', {
                             method: 'POST',
                             headers: {
-                                'Authorization': `Bearer ${token}`,
+                                'Authorization': 'Bearer ' + token,
                                 'Content-Type': 'application/json'
                             },
-                            body: JSON.stringify({ videoUrl, videoType: 'youtube' })
+                            body: JSON.stringify({ videoUrl: videoUrl, videoType: 'youtube' })
                         });
-                        const data = await res.json();
+                        var data = await res.json();
                         openStream(data);
                     }
                     break;
@@ -2290,20 +2296,23 @@
 
                 case 'god_mode':
                     if (currentUser?.isGod) {
-                        const targetUser = prompt('Enter username to block/unblock:');
+                        var targetUser = prompt('Enter username to block/unblock:');
                         if (targetUser) {
-                            const action = prompt('Block or Unblock? (block/unblock)');
+                            var action = prompt('Block or Unblock? (block/unblock)');
                             if (action === 'block' || action === 'unblock') {
                                 fetch('/api/god-block', {
                                     method: 'POST',
                                     headers: {
-                                        'Authorization': `Bearer ${token}`,
+                                        'Authorization': 'Bearer ' + token,
                                         'Content-Type': 'application/json'
                                     },
-                                    body: JSON.stringify({ targetUsername: targetUser, action })
-                                }).then(res => res.json()).then(data => {
-                                    alert(data.success ? 'God mode action complete!' : data.error || 'Failed.');
-                                }).catch(() => {});
+                                    body: JSON.stringify({ targetUsername: targetUser,
+                                        action: action })
+                                }).then(function(res) { return res.json(); }).then(function(
+                                data) {
+                                    alert(data.success ? 'God mode action complete!' : data
+                                        .error || 'Failed.');
+                                }).catch(function() {});
                             }
                         }
                     }
@@ -2317,18 +2326,19 @@
         // ===== STREAMS =====
         async function loadStreams() {
             try {
-                const res = await fetch('/api/streams', {
-                    headers: { 'Authorization': `Bearer ${token}` }
+                var res = await fetch('/api/streams', {
+                    headers: { 'Authorization': 'Bearer ' + token }
                 });
                 if (res.ok) {
-                    const streams = await res.json();
+                    var streams = await res.json();
                     if (streams.length > 0) {
-                        const choices = streams.map((s, i) =>
-                            `${i+1}. ${s.display_name || s.username} - ${s.video_type || 'stream'}`
-                        ).join('\n');
-                        const choice = prompt(`Active streams:\n${choices}\n\nEnter number to join:`);
+                        var choices = streams.map(function(s, i) {
+                            return (i + 1) + '. ' + (s.display_name || s.username) + ' - ' + (s
+                            .video_type || 'stream');
+                        }).join('\n');
+                        var choice = prompt('Active streams:\n' + choices + '\n\nEnter number to join:');
                         if (choice) {
-                            const idx = parseInt(choice) - 1;
+                            var idx = parseInt(choice) - 1;
                             if (idx >= 0 && idx < streams.length) {
                                 openStream(streams[idx]);
                             }
@@ -2347,12 +2357,12 @@
             isStreamHost = stream.host_user_id === currentUser?.id;
 
             streamOverlay.classList.add('active');
-            streamHostLabel.textContent = `Host: ${stream.display_name || stream.username || 'Unknown'}`;
+            streamHostLabel.textContent = 'Host: ' + (stream.display_name || stream.username || 'Unknown');
 
             if (stream.video_type === 'youtube') {
-                const videoId = extractYouTubeId(stream.video_url);
+                var videoId = extractYouTubeId(stream.video_url);
                 if (videoId) {
-                    streamVideo.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+                    streamVideo.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1';
                     streamVideo.controls = false;
                 }
             } else {
@@ -2360,17 +2370,17 @@
                 streamVideo.controls = false;
             }
 
-            fetch(`/api/streams/${stream.id}/join`, {
+            fetch('/api/streams/' + stream.id + '/join', {
                 method: 'POST',
-                headers: { 'Authorization': `Bearer ${token}` }
-            }).catch(() => {});
+                headers: { 'Authorization': 'Bearer ' + token }
+            }).catch(function() {});
 
             streamChatOverlay.classList.add('active');
             streamChatMessages.innerHTML = '';
         }
 
         function extractYouTubeId(url) {
-            const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&]+)/);
+            var match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&]+)/);
             return match ? match[1] : null;
         }
 
@@ -2383,55 +2393,55 @@
             streamChatMessages.innerHTML = '';
         }
 
-        closeStreamBtn.addEventListener('click', () => {
+        closeStreamBtn.addEventListener('click', function() {
             if (isStreamHost) {
-                fetch(`/api/streams/${activeStreamId}/end`, {
+                fetch('/api/streams/' + activeStreamId + '/end', {
                     method: 'POST',
-                    headers: { 'Authorization': `Bearer ${token}` }
-                }).catch(() => {});
+                    headers: { 'Authorization': 'Bearer ' + token }
+                }).catch(function() {});
             }
             closeStream();
         });
 
-        streamPlayBtn.addEventListener('click', () => {
+        streamPlayBtn.addEventListener('click', function() {
             if (isStreamHost && activeStreamId) {
                 streamVideo.play();
-                fetch(`/api/streams/${activeStreamId}/sync`, {
+                fetch('/api/streams/' + activeStreamId + '/sync', {
                     method: 'POST',
                     headers: {
-                        'Authorization': `Bearer ${token}`,
+                        'Authorization': 'Bearer ' + token,
                         'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({ action: 'play', timestamp: streamVideo.currentTime })
-                }).catch(() => {});
+                }).catch(function() {});
             } else if (!isStreamHost) {
                 alert('Only the host can control playback.');
             }
         });
 
-        streamPauseBtn.addEventListener('click', () => {
+        streamPauseBtn.addEventListener('click', function() {
             if (isStreamHost && activeStreamId) {
                 streamVideo.pause();
-                fetch(`/api/streams/${activeStreamId}/sync`, {
+                fetch('/api/streams/' + activeStreamId + '/sync', {
                     method: 'POST',
                     headers: {
-                        'Authorization': `Bearer ${token}`,
+                        'Authorization': 'Bearer ' + token,
                         'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({ action: 'pause', timestamp: streamVideo.currentTime })
-                }).catch(() => {});
+                }).catch(function() {});
             } else if (!isStreamHost) {
                 alert('Only the host can control playback.');
             }
         });
 
-        streamChatToggle.addEventListener('click', () => {
+        streamChatToggle.addEventListener('click', function() {
             streamChatOverlay.classList.toggle('active');
         });
 
-        streamChatInput.addEventListener('keydown', (e) => {
+        streamChatInput.addEventListener('keydown', function(e) {
             if (e.key === 'Enter') {
-                const content = streamChatInput.value.trim();
+                var content = streamChatInput.value.trim();
                 if (content) {
                     if (content === 'Close:float') {
                         streamChatOverlay.classList.remove('active');
@@ -2443,7 +2453,7 @@
                         socket.emit('stream_message', {
                             streamId: activeStreamId,
                             username: currentUser.displayName || currentUser.username,
-                            content
+                            content: content
                         });
                         addStreamMessage(currentUser.displayName || currentUser.username, content);
                     }
@@ -2453,9 +2463,9 @@
         });
 
         function addStreamMessage(username, content) {
-            const div = document.createElement('div');
+            var div = document.createElement('div');
             div.className = 'msg';
-            div.innerHTML = `<span class="sender">${username}:</span> ${content}`;
+            div.innerHTML = '<span class="sender">' + username + ':</span> ' + content;
             streamChatMessages.appendChild(div);
             streamChatMessages.scrollTop = streamChatMessages.scrollHeight;
         }
@@ -2464,38 +2474,38 @@
         function playSound(file) {
             if (!soundEnabled) return;
             try {
-                const audio = new Audio(`/${file}`);
+                var audio = new Audio('/' + file);
                 audio.volume = 0.3;
-                audio.play().catch(() => {});
+                audio.play().catch(function() {});
             } catch (e) {}
         }
 
         // ===== UI NAVIGATION =====
-        featuresBtn.addEventListener('click', () => {
+        featuresBtn.addEventListener('click', function() {
             featuresOverlay.classList.add('active');
             playSound('click.mp3');
             featureBadge.classList.remove('show');
         });
 
-        closeFeaturesBtn.addEventListener('click', () => {
+        closeFeaturesBtn.addEventListener('click', function() {
             featuresOverlay.classList.remove('active');
         });
 
-        kaalaBtn.addEventListener('click', () => {
+        kaalaBtn.addEventListener('click', function() {
             storiesOverlay.classList.add('active');
             loadStories();
             playSound('click.mp3');
         });
 
-        closeStoriesBtn.addEventListener('click', () => {
+        closeStoriesBtn.addEventListener('click', function() {
             storiesOverlay.classList.remove('active');
         });
 
-        featuresOverlay.addEventListener('click', (e) => {
+        featuresOverlay.addEventListener('click', function(e) {
             if (e.target === featuresOverlay) featuresOverlay.classList.remove('active');
         });
 
-        storiesOverlay.addEventListener('click', (e) => {
+        storiesOverlay.addEventListener('click', function(e) {
             if (e.target === storiesOverlay) storiesOverlay.classList.remove('active');
         });
 
@@ -2509,7 +2519,7 @@
         // ==========================================
 
         (async function init() {
-            const loggedIn = await checkAutoLogin();
+            var loggedIn = await checkAutoLogin();
             if (!loggedIn) {
                 landingPage.style.display = 'flex';
             }
